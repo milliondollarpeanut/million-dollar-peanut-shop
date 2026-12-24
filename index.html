@@ -8,7 +8,7 @@
 <title>Million Dollar Peanut — Y2K &amp; Vintage Shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Shrikhand&family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#e9e4f5; --panel:#ffffff; --ink:#191423; --muted:#5c5470;
@@ -475,6 +475,103 @@ legend{font-weight:700;padding:0 6px}
   .hero h1{font-size:2.12rem}
   .controls{grid-template-columns:1fr 132px}
 }
+
+/* ---------- statement hero + favorites carousel ---------- */
+[hidden]{display:none!important}
+.hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:center;padding:42px 0 26px}
+.hero .statement{
+  font-family:"Shrikhand",system-ui,sans-serif;font-weight:400;
+  font-size:clamp(2.7rem,5.6vw,4.6rem);line-height:1.04;letter-spacing:.01em;
+  color:var(--ink);margin:0 0 18px;text-wrap:balance}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:32rem;margin:0 0 24px}
+.fav-wrap{min-width:0;width:100%}
+.fav-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fav-caption{font-family:"Caveat","Segoe Script",cursive;font-weight:700;font-size:1.75rem;line-height:1;color:var(--peanut-deep);transform:rotate(-2deg)}
+.car-btns{display:flex;gap:8px}
+.car-btns button{width:46px;height:46px;border-radius:50%;background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow-sm);font-weight:800;font-size:1.05rem;padding:0}
+.car-btns button:active{transform:translate(2px,2px);box-shadow:none}
+.carousel{overflow:hidden;width:100%}
+.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 88%;scroll-snap-align:start;background:var(--panel);border:2.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.car-main{display:block;width:100%;background:none;border:none;padding:0;text-align:left;cursor:pointer}
+.car-art{height:250px;display:grid;place-items:center;border-bottom:2.5px solid var(--line)}
+.car-art svg{height:82%;width:auto}
+.car-name{display:block;padding:14px 18px 2px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:1.12rem;line-height:1.25;color:var(--ink)}
+.car-meta{display:block;padding:0 18px 8px;color:var(--muted);font-size:.88rem}
+.car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 18px 16px;margin-top:auto}
+.car-price{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:1.35rem}
+.car-add{background:var(--pink);color:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:800;min-height:46px}
+.car-add[disabled]{background:var(--muted);cursor:default}
+.car-dots{display:flex;gap:7px;justify-content:center;margin-top:2px}
+.car-dots span{width:9px;height:9px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}
+.car-dots span.on{background:var(--pink)}
+
+/* ---------- category tiles ---------- */
+#categories{padding:14px 0 30px}
+.cat-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cat-tile{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;
+  border:2.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+  padding:26px 28px;min-height:215px;color:var(--ink);cursor:pointer;width:100%;min-width:0;
+  transition:transform .15s ease,box-shadow .15s ease}
+.cat-tile:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.cat-tile:active{transform:translate(2px,2px);box-shadow:none}
+.tile-women{background:var(--pink-soft)}
+.tile-unisex{background:#dff3c9}
+@media(prefers-color-scheme:dark){.tile-unisex{background:#2e4023}}
+.tile-label{display:block;font-family:"Shrikhand",system-ui,sans-serif;font-size:clamp(2.1rem,4.5vw,3.1rem);line-height:1.05}
+.tile-sub{display:block;margin-top:10px;font-weight:700;color:var(--muted)}
+.cat-tile>span:first-child{min-width:0}
+.tile-art{display:flex;align-items:flex-end;gap:6px;flex:0 1 auto;min-width:0}
+.tile-art svg{height:140px;width:auto;max-width:100%}
+.tile-art svg.small{height:104px}
+
+/* ---------- category page: sidebar filters + grid ---------- */
+.back-btn{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:800;box-shadow:var(--shadow-sm);margin-bottom:18px}
+.back-btn:active{transform:translate(2px,2px);box-shadow:none}
+.shop-layout{display:grid;grid-template-columns:262px minmax(0,1fr);gap:28px;align-items:start}
+.filters-col{position:sticky;top:70px}
+.filters-toggle{display:none;width:100%;background:var(--ink);color:var(--lime);border:2px solid var(--line);border-radius:999px;padding:12px;font-weight:800;min-height:50px;margin-bottom:14px}
+@media(prefers-color-scheme:dark){.filters-toggle{background:var(--lime);color:#191423}}
+.filter-group{background:var(--panel);border:2.5px solid var(--line);border-radius:18px;padding:2px 16px 14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.filter-group summary{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:1.05rem;padding:12px 0 8px}
+.filter-group select{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:10px 14px;min-height:48px;font-weight:600;font-size:16px}
+.opt-row{display:flex;flex-wrap:wrap;gap:7px}
+.opt-btn{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;min-height:42px;font-size:.9rem}
+.opt-btn:hover{background:var(--pink-soft)}
+.opt-btn[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
+@media(prefers-color-scheme:dark){.opt-btn[aria-pressed="true"]{background:var(--lime);color:#191423}}
+.filter-note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.price-labels{display:flex;justify-content:space-between;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:4px}
+.range-label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-top:8px}
+.filter-group input[type="range"]{width:100%;accent-color:var(--pink);min-height:36px;margin:0}
+.clear-filters{width:100%;background:none;border:2px dashed var(--line);border-radius:999px;padding:11px;font-weight:800;color:var(--pink);min-height:48px}
+.shop-main .controls{grid-template-columns:minmax(0,1fr) auto}
+.shop-main .controls input[type="search"]{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:10px 16px;min-height:48px;font-size:16px;width:100%;min-width:0}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0 14px}
+  .hero .statement{font-size:clamp(2.35rem,11vw,3rem)}
+  .hero-sub{font-size:1rem;margin-bottom:18px}
+  .fav-caption{font-size:1.55rem}
+  .car-slide{flex-basis:84%}
+  .car-art{height:215px}
+  .cat-tiles{grid-template-columns:minmax(0,1fr);gap:16px}
+  .cat-tile{min-height:158px;padding:20px 18px;border-radius:24px;gap:10px}
+  .tile-art svg{height:96px}
+  .tile-art svg.small{height:70px}
+  .shop-layout{grid-template-columns:1fr;gap:6px}
+  .filters-col{position:static}
+  .filters-toggle{display:block}
+  .filters{display:none}
+  .filters.open{display:block;margin-bottom:16px}
+  .shop-main .controls{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:380px){
+  .tile-art svg.small{display:none}
+  .car-name{font-size:1.02rem}
+}
 </style>
 </head>
 <body>
@@ -537,62 +634,55 @@ legend{font-weight:700;padding:0 6px}
 <button class="floating-bag bag-open" type="button" aria-label="Open shopping bag">Bag (<span class="bag-count">0</span>)</button>
 
 <main class="wrap" id="top">
+<div id="homeView">
 
   <header class="hero">
-    <div>
-      <span class="kicker">new year, emptier closet ✦</span>
-      <h1>Clothes with a <span class="pink">past life</span>, priced like a <span class="peanut-word">peanut</span>.</h1>
-      <p class="lede">Hi, it's me — <b>cleaning out my closet for the new year</b> so my loss is literally your wardrobe upgrade. Y2K tops, going-out dresses, bags and denim, hand-picked and listed by one person. Everything is one of one: when it's gone, it's gone. No warehouse, no restock, just my closet.</p>
+    <div class="hero-copy">
+      <h1 class="statement">Clothes with a past life, priced like a peanut.</h1>
+      <p class="hero-sub">Y2K &amp; vintage pieces ready for their next life. Start with this week's favorites, or browse the rack by category.</p>
       <div class="hero-ctas">
-        <button class="btn btn-primary" type="button" data-shop-audience="women">Shop women's</button>
-        <a class="btn btn-ghost" href="#styling">Get styled ↓</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><b>63</b><span>pieces listed across Depop &amp; Poshmark</span></div>
-        <div class="stat"><b id="priceRange">CA$8–82</b><span>price range, firm</span></div>
-        <div class="stat"><b>1 of 1</b><span>every single piece</span></div>
+        <button class="btn btn-primary" type="button" data-open-category="women">Shop women's</button>
+        <button class="btn btn-ghost" type="button" data-open-category="unisex">Shop unisex</button>
       </div>
     </div>
-    <div class="hero-art">
-      <span class="sticker s1">prices firm!</span>
-      <div class="peanut-card">
-        <svg viewBox="0 0 200 240" role="img" aria-label="Illustrated peanut mascot wearing sunglasses">
-          <path d="M100 14c34 0 56 26 56 60 0 20-8 34-8 48 0 14 8 28 8 48 0 34-22 56-56 56s-56-22-56-56c0-20 8-34 8-48 0-14-8-28-8-48 0-34 22-60 56-60z" fill="#e8a34c" stroke="#191423" stroke-width="5"/>
-          <circle cx="74" cy="52" r="5" fill="#c97f2b"/><circle cx="126" cy="44" r="5" fill="#c97f2b"/>
-          <circle cx="64" cy="196" r="5" fill="#c97f2b"/><circle cx="138" cy="204" r="5" fill="#c97f2b"/>
-          <circle cx="118" cy="168" r="5" fill="#c97f2b"/><circle cx="78" cy="150" r="5" fill="#c97f2b"/>
-          <path d="M38 96h124" stroke="#191423" stroke-width="5" stroke-linecap="round"/>
-          <rect x="48" y="88" width="42" height="26" rx="12" fill="#191423"/>
-          <rect x="110" y="88" width="42" height="26" rx="12" fill="#191423"/>
-          <path d="M56 94l14 12M118 94l14 12" stroke="#c6f24e" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="62" cy="130" rx="11" ry="7" fill="#ff4f9a" opacity=".75"/>
-          <ellipse cx="138" cy="130" rx="11" ry="7" fill="#ff4f9a" opacity=".75"/>
-          <path d="M86 136q14 12 28 0" fill="none" stroke="#191423" stroke-width="5" stroke-linecap="round"/>
-          <path d="M100 14c2-10 12-14 20-10-2 9-10 13-20 10z" fill="#c6f24e" stroke="#191423" stroke-width="4"/>
-        </svg>
-        <div class="hand">the peanut herself</div>
+    <div class="fav-wrap">
+      <div class="fav-head">
+        <span class="fav-caption">this week's favorites</span>
+        <div class="car-btns">
+          <button id="carPrev" type="button" aria-label="Previous favorite">←</button>
+          <button id="carNext" type="button" aria-label="Next favorite">→</button>
+        </div>
       </div>
-      <span class="sticker s2">my closet → your closet</span>
+      <div class="carousel">
+        <div class="car-track" id="carTrack" aria-label="This week's favorite pieces"></div>
+      </div>
+      <div class="car-dots" id="carDots" aria-hidden="true"></div>
     </div>
   </header>
 
-  <section id="shop">
-    <div class="sec-head"><h2 id="shopHeading">The rack</h2></div>
-    <p class="sec-note">A peek at what's listed right now, at the real asking prices. The full 63-piece closet lives on Depop and Poshmark — shortlist pieces in your bag here, then tap through to pay where buyer protection lives.</p>
-
-    <div class="controls" role="group" aria-label="Search and sort products">
-      <input type="search" id="search" placeholder="Search the rack…" aria-label="Search products">
-      <select id="sort" aria-label="Sort products">
-        <option value="featured">Featured</option>
-        <option value="low">Price: low to high</option>
-        <option value="high">Price: high to low</option>
-      </select>
-      <span class="result-count" id="resultCount"></span>
+  <section id="categories" aria-label="Shop by category">
+    <div class="cat-tiles">
+      <button class="cat-tile tile-women" type="button" data-open-category="women">
+        <span>
+          <span class="tile-label">Women's</span>
+          <span class="tile-sub">dresses, tops, denim &amp; bags →</span>
+        </span>
+        <span class="tile-art" aria-hidden="true">
+          <svg class="small" viewBox="0 0 120 110"><path d="M38 14l8 22M82 14l-8 22" stroke="#191423" stroke-width="5" stroke-linecap="round"/><path d="M38 30q22 16 44 0l6 62q-28 10-56 0z" fill="#191423" stroke="#191423" stroke-width="4"/><path d="M38 30q22 16 44 0" fill="none" stroke="#ff4f9a" stroke-width="5"/><circle cx="60" cy="52" r="7" fill="#ff4f9a" stroke="#191423" stroke-width="3"/><path d="M53 52l-12-7v14zM67 52l12-7v14z" fill="#ff4f9a" stroke="#191423" stroke-width="3"/></svg>
+          <svg viewBox="0 0 120 110"><path d="M42 12q18 12 36 0l-6 30 16 52q-28 10-56 0l16-52z" fill="#ff4f9a" stroke="#191423" stroke-width="4"/><path d="M48 42h24" stroke="#191423" stroke-width="5"/><circle cx="50" cy="62" r="3" fill="#fff"/><circle cx="68" cy="56" r="3" fill="#c6f24e"/><circle cx="60" cy="78" r="3" fill="#fff"/><circle cx="76" cy="74" r="3" fill="#c6f24e"/></svg>
+        </span>
+      </button>
+      <button class="cat-tile tile-unisex" type="button" data-open-category="unisex">
+        <span>
+          <span class="tile-label">Unisex</span>
+          <span class="tile-sub">jackets, bags &amp; everyday pieces →</span>
+        </span>
+        <span class="tile-art" aria-hidden="true">
+          <svg class="small" viewBox="0 0 120 110"><path d="M42 38q0-26 18-26t18 26" fill="none" stroke="#191423" stroke-width="5"/><path d="M26 38h68l6 58H20z" fill="#e8a34c" stroke="#191423" stroke-width="4"/><circle cx="42" cy="58" r="7" fill="#191423"/><circle cx="70" cy="50" r="6" fill="#191423"/><circle cx="58" cy="76" r="8" fill="#191423"/><circle cx="84" cy="72" r="5" fill="#191423"/></svg>
+          <svg viewBox="0 0 120 110"><path d="M42 16l-20 14 8 34 10-4v38h40V60l10 4 8-34-20-14q-18 12-36 0z" fill="#8a5426" stroke="#191423" stroke-width="4"/><path d="M42 16q18 12 36 0l-4 14q-14 8-28 0z" fill="#f3e2c7" stroke="#191423" stroke-width="3"/><path d="M60 34v64" stroke="#191423" stroke-width="4"/><circle cx="60" cy="48" r="3" fill="#c6f24e"/><circle cx="60" cy="64" r="3" fill="#c6f24e"/><circle cx="60" cy="80" r="3" fill="#c6f24e"/></svg>
+        </span>
+      </button>
     </div>
-    <div class="active-filters" id="activeFilters" aria-live="polite"></div>
-    <p class="currency-note" id="currencyNote" hidden>Showing approximate USD conversions. Checkout happens on Depop or Poshmark in the listing currency.</p>
-
-    <div class="grid" id="grid"></div>
   </section>
 
   <section id="styling">
@@ -683,7 +773,7 @@ legend{font-weight:700;padding:0 6px}
         <ul>
           <li><b>Post your look</b> — build it with the form, then send it over to me in a Depop or Poshmark message.</li>
           <li><b>Get featured</b> — favourite community looks join the collages above, with your handle on them.</li>
-          <li><b>First dibs energy</b> — follow my shops so new closet drops hit your feed before someone else grabs the one-of-one.</li>
+          <li><b>First dibs energy</b> — follow my shops so new closet drops hit your feed before someone else grabs it.</li>
           <li><b>Want a little treat?</b> Join the P-nut club and I'll send you 15% off your next purchase.</li>
         </ul>
         <div class="hero-ctas">
@@ -761,7 +851,7 @@ legend{font-weight:700;padding:0 6px}
       <div class="step">
         <div class="num">1</div>
         <h3>Pick your piece</h3>
-        <p>Browse Women's or Unisex, filter by category and size, and add pieces to your bag to shortlist them. Everything is one of one — first to pay gets it.</p>
+        <p>Browse Women's or Unisex, filter by category and size, and add pieces to your bag to shortlist them. First to pay gets it.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
@@ -789,7 +879,7 @@ legend{font-weight:700;padding:0 6px}
       </div>
       <div class="panel">
         <h3>Shop it where you already are</h3>
-        <p style="color:var(--muted);margin:0">The full 63-piece closet lives on the resale apps. This page is the storefront window; those are the tills.</p>
+        <p style="color:var(--muted);margin:0">The full closet lives on the resale apps. This page is the storefront window; those are the tills.</p>
         <div class="handle-row">
           <div><span class="where">Depop</span><br><span class="at">@milliondollarpeanut</span></div>
           <a class="copy-btn" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Open Depop ↗</a>
@@ -810,7 +900,7 @@ legend{font-weight:700;padding:0 6px}
     <div class="sec-head"><h2>Questions</h2></div>
     <details>
       <summary>Is it still available?</summary>
-      <p>If it's on the rack, yes. Everything here is one of one, so once a piece sells it's gone for good and comes off the rack.</p>
+      <p>If it's on the rack, yes. Once a piece sells, it comes off the rack.</p>
     </details>
     <details>
       <summary>Where do I actually pay?</summary>
@@ -830,8 +920,71 @@ legend{font-weight:700;padding:0 6px}
     </details>
     <details>
       <summary>Returns?</summary>
-      <p>One-of-one vintage is final sale, like every friperie ever. Ask every question first — that's what the messages are for.</p>
+      <p>Vintage is final sale, like every friperie ever. Ask every question first — that's what the messages are for.</p>
     </details>
+  </section>
+
+</div>
+
+  <section id="shop" hidden aria-label="Shop category">
+    <button class="back-btn" id="backHome" type="button">← Back to home</button>
+    <div class="sec-head"><h2 id="shopHeading">Women's</h2></div>
+    <p class="sec-note">Sort and filter on the side — size, colour, price, aesthetic, the works — then tap through to pay on Depop or Poshmark.</p>
+    <div class="shop-layout">
+      <div class="filters-col">
+        <button class="filters-toggle" id="filtersToggle" type="button" aria-expanded="false">Filters &amp; sort ▾</button>
+        <aside class="filters" id="filters" aria-label="Sort and filter products">
+          <details class="filter-group" open>
+            <summary>Sort by</summary>
+            <select id="sort" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </details>
+          <details class="filter-group" open>
+            <summary>Category</summary>
+            <div class="opt-row" id="filterCategory"></div>
+          </details>
+          <details class="filter-group">
+            <summary>Size</summary>
+            <div class="opt-row" id="filterSize"></div>
+            <p class="filter-note">Clothing sizes are confirmed on each Depop and Poshmark listing.</p>
+          </details>
+          <details class="filter-group">
+            <summary>Colour</summary>
+            <div class="opt-row" id="filterColour"></div>
+          </details>
+          <details class="filter-group" open>
+            <summary>Price</summary>
+            <div class="price-labels"><span id="priceMinLabel"></span><span id="priceMaxLabel"></span></div>
+            <label class="range-label" for="priceMin">Minimum price</label>
+            <input type="range" id="priceMin" step="1" aria-label="Minimum price">
+            <label class="range-label" for="priceMax">Maximum price</label>
+            <input type="range" id="priceMax" step="1" aria-label="Maximum price">
+          </details>
+          <details class="filter-group">
+            <summary>Aesthetic</summary>
+            <div class="opt-row" id="filterAesthetic"></div>
+          </details>
+          <details class="filter-group">
+            <summary>Fit &amp; details</summary>
+            <div class="opt-row" id="filterDetail"></div>
+          </details>
+          <button class="clear-filters" id="clearFilters" type="button">Clear all filters</button>
+        </aside>
+      </div>
+      <div class="shop-main">
+        <div class="controls" role="group" aria-label="Search products">
+          <input type="search" id="search" placeholder="Search this rack…" aria-label="Search products">
+          <span class="result-count" id="resultCount"></span>
+        </div>
+        <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+        <p class="currency-note" id="currencyNote" hidden>Showing approximate USD conversions. Checkout happens on Depop or Poshmark in the listing currency.</p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -848,7 +1001,7 @@ legend{font-weight:700;padding:0 6px}
       <a href="#styling">Styling Guide</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div>One of one, priced like a peanut.</div>
+    <div>Priced like a peanut.</div>
   </div>
 </footer>
 
@@ -933,6 +1086,30 @@ var PRODUCTS = [
   {id:"papillon", name:"Papillon Blanc Top", price:35, audience:["women"], category:"tops", size:null, kind:"cami", bg:"#ffffff", main:"#f6f0ff", accent:"#6c4bd8", meta:"The one that got away", platforms:["depop","posh"], heavy:false, sold:true}
 ];
 
+/* colour, aesthetic and fit/details tags, from each listing's own description */
+var ATTRS = {
+  "la-senza-cami":    {colour:"black",    aesthetic:["coquette","y2k"],        details:["lace","bow"]},
+  "leopard-tote":     {colour:"brown",    aesthetic:["y2k"],                   details:["leopard"]},
+  "balloon-jeans":    {colour:"blue",     aesthetic:["y2k","streetwear"],      details:["balloon"]},
+  "sequin-dress":     {colour:"black",    aesthetic:["going-out"],             details:["mini","sequin","off-shoulder"]},
+  "burgundy-crossbody":{colour:"burgundy",aesthetic:["y2k","vintage"],         details:["suede"]},
+  "cutout-dress":     {colour:"black",    aesthetic:["going-out","y2k"],       details:["cutout"]},
+  "leather-jacket":   {colour:"brown",    aesthetic:["vintage"],               details:["leather","fur-trim"]},
+  "messenger":        {colour:"grey",     aesthetic:["streetwear"],            details:["messenger"]},
+  "papillon":         {colour:"white",    aesthetic:[],                        details:[]}
+};
+PRODUCTS.forEach(function(p){
+  var a = ATTRS[p.id] || {};
+  p.colour = a.colour || ""; p.aesthetic = a.aesthetic || []; p.details = a.details || [];
+});
+/* the pieces getting the most love right now: likes, offers and inquiries */
+var FAVORITES = ["la-senza-cami","sequin-dress","balloon-jeans","leather-jacket","cutout-dress"];
+function prettyTag(t){
+  if(t === "y2k") return "Y2K";
+  var x = t.replace(/-/g, " ");
+  return x.charAt(0).toUpperCase() + x.slice(1);
+}
+
 var CATEGORIES = [
   {id:"tops", label:"Tops"},
   {id:"dresses", label:"Dresses"},
@@ -964,7 +1141,7 @@ var ART = {
 var DEPOP_URL = "https://www.depop.com/milliondollarpeanut/";
 var POSHMARK_URL = "https://poshmark.ca/closet/mdpeanut";
 var bag = [];
-var state = { audience:"all", category:"all", size:"all", currency:"CAD" };
+var state = { audience:"all", category:"all", size:"all", colour:"all", aesthetic:"all", detail:"all", priceMin:null, priceMax:null, currency:"CAD" };
 var USD_RATE = 0.72; /* approximate conversion for display; checkout is in listing currency */
 
 function money(cad){
@@ -987,8 +1164,8 @@ function buildMega(audience){
   return '<div class="mega-grid">'
     + '<div><h3>Shop by category</h3><div class="mega-list">' + cats + '</div></div>'
     + '<div><h3>Shop by size</h3><div class="size-row">' + sizes + '</div></div>'
-    + '<div class="mega-note"><span class="hand">new year clean-out!</span>'
-    + '<p>Every piece is one of one, straight from my closet. Sizes are confirmed on each listing.</p>'
+    + '<div class="mega-note"><span class="hand">psst —</span>'
+    + '<p>Sizes are confirmed on each listing. Tap through to pay on Depop or Poshmark.</p>'
     + '<button type="button" data-aud="'+audience+'" data-cat="all">View all ' + label + '</button></div>'
     + '</div>';
 }
@@ -1019,50 +1196,43 @@ document.addEventListener("click", function(e){
 });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeMenus(); closeDrawer(); closePopup(); } });
 
-/* dropdown choices + hero CTA filter the rack */
+/* category tiles, hero CTAs and dropdown choices open the category page */
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-aud],[data-shop-audience]");
+  var t = e.target.closest("[data-aud],[data-open-category]");
   if(!t) return;
-  if(t.hasAttribute("data-shop-audience")){
-    state.audience = t.getAttribute("data-shop-audience");
-    state.category = "all"; state.size = "all";
-  } else {
-    state.audience = t.getAttribute("data-aud");
-    if(t.hasAttribute("data-cat")){ state.category = t.getAttribute("data-cat"); state.size = "all"; }
-    if(t.hasAttribute("data-size")){ state.size = t.getAttribute("data-size"); state.category = "all"; }
-  }
   closeMenus();
-  renderGrid();
-  scrollToShop();
+  if(t.hasAttribute("data-open-category")) openCategory(t.getAttribute("data-open-category"));
+  else openCategory(t.getAttribute("data-aud"), t.getAttribute("data-cat") || "all", t.getAttribute("data-size") || "all");
 });
 
 /* ---------- shop grid ---------- */
 function headingText(){
-  var parts = [];
-  if(state.audience === "women") parts.push("Women's");
-  if(state.audience === "unisex") parts.push("Unisex");
-  if(state.category !== "all") parts.push(catLabel(state.category).toLowerCase());
-  if(state.size !== "all") parts.push("· size " + sizeLabel(state.size));
-  return parts.length ? parts.join(" ") : "The rack";
+  if(state.audience === "women") return "Women's";
+  if(state.audience === "unisex") return "Unisex";
+  return "All pieces";
 }
 function renderActiveFilters(){
   var box = document.getElementById("activeFilters");
   var pills = [];
-  if(state.audience !== "all") pills.push({key:"audience", label: state.audience === "women" ? "Women's" : "Unisex"});
   if(state.category !== "all") pills.push({key:"category", label: catLabel(state.category)});
   if(state.size !== "all") pills.push({key:"size", label: "Size " + sizeLabel(state.size)});
+  if(state.colour !== "all") pills.push({key:"colour", label: prettyTag(state.colour)});
+  if(state.aesthetic !== "all") pills.push({key:"aesthetic", label: prettyTag(state.aesthetic)});
+  if(state.detail !== "all") pills.push({key:"detail", label: prettyTag(state.detail)});
+  if(typeof PRICE_MIN !== "undefined" && (state.priceMin > PRICE_MIN || state.priceMax < PRICE_MAX))
+    pills.push({key:"price", label: money(state.priceMin) + " – " + money(state.priceMax)});
   if(!pills.length){ box.className = "active-filters"; box.innerHTML = ""; return; }
   box.className = "active-filters show";
   box.innerHTML = '<span class="af-label">Showing:</span>' + pills.map(function(p){
-    return '<button class="pill" type="button" data-clear="'+p.key+'" aria-label="Remove '+p.label+' filter">'+p.label+'<span class="x" aria-hidden="true">✕</span></button>';
+    return '<button class="pill" type="button" data-clear="'+p.key+'" aria-label="Remove '+p.label+' filter">'+p.label+'<span class="x" aria-hidden="true">\u2715</span></button>';
   }).join("") + '<button class="clear-all" type="button" data-clear="all">Clear all</button>';
   var btns = box.querySelectorAll("[data-clear]");
   for(var i=0;i<btns.length;i++){
     btns[i].addEventListener("click", function(){
       var k = this.getAttribute("data-clear");
-      if(k === "all"){ state.audience = "all"; state.category = "all"; state.size = "all"; }
-      else state[k] = "all";
-      renderGrid();
+      if(k === "all") resetFilters();
+      else if(k === "price"){ state.priceMin = PRICE_MIN; state.priceMax = PRICE_MAX; syncPriceSliders(); renderGrid(); }
+      else { state[k] = "all"; renderFilterOptions(); renderGrid(); }
     });
   }
 }
@@ -1074,11 +1244,17 @@ function renderGrid(){
     if(state.audience !== "all" && p.audience.indexOf(state.audience) === -1) return false;
     if(state.category !== "all" && p.category !== state.category) return false;
     if(state.size !== "all" && p.size !== state.size) return false;
-    if(q && (p.name + " " + p.meta + " " + catLabel(p.category)).toLowerCase().indexOf(q) === -1) return false;
+    if(state.colour !== "all" && p.colour !== state.colour) return false;
+    if(state.aesthetic !== "all" && p.aesthetic.indexOf(state.aesthetic) === -1) return false;
+    if(state.detail !== "all" && p.details.indexOf(state.detail) === -1) return false;
+    if(state.priceMin !== null && p.price < state.priceMin) return false;
+    if(state.priceMax !== null && p.price > state.priceMax) return false;
+    if(q && (p.name + " " + p.meta + " " + catLabel(p.category) + " " + p.colour + " " + p.aesthetic.join(" ") + " " + p.details.join(" ")).toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
   if(sort === "low") list = list.slice().sort(function(a,b){return a.price-b.price;});
   if(sort === "high") list = list.slice().sort(function(a,b){return b.price-a.price;});
+  if(sort === "name") list = list.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
 
   document.getElementById("shopHeading").textContent = headingText();
   renderActiveFilters();
@@ -1086,15 +1262,15 @@ function renderGrid(){
   document.getElementById("resultCount").textContent = list.length + (list.length===1 ? " piece" : " pieces");
 
   if(!list.length){
-    var why = "Try a different search or filter — new pieces land as the closet gets emptier.";
+    var why = "Try a different search or filter — or peek at the full closet on Depop and Poshmark.";
     if(state.size !== "all" && state.size !== "one")
-      why = "Clothing sizes are confirmed on each Depop and Poshmark listing, so size " + sizeLabel(state.size) + " pieces live over there. The full 63-piece closet has the size on every listing.";
+      why = "Clothing sizes are confirmed on each Depop and Poshmark listing, so size " + sizeLabel(state.size) + " pieces live over there, with the size on every listing.";
     else if(state.category !== "all")
-      why = "No " + catLabel(state.category).toLowerCase() + " on this rack right now — but the full 63-piece closet on Depop and Poshmark has way more than this page shows.";
+      why = "No " + catLabel(state.category).toLowerCase() + " on this rack right now — but the full closet on Depop and Poshmark has way more than this page shows.";
     grid.innerHTML = '<div class="empty"><div class="hand">nothing on this rack, babe</div><p>' + why + '</p>'
       + '<div class="hero-ctas">'
-      + '<a class="btn btn-primary" href="' + DEPOP_URL + '" target="_blank" rel="noopener noreferrer">Full closet on Depop ↗</a>'
-      + '<a class="btn btn-ghost" href="' + POSHMARK_URL + '" target="_blank" rel="noopener noreferrer">Full closet on Poshmark ↗</a>'
+      + '<a class="btn btn-primary" href="' + DEPOP_URL + '" target="_blank" rel="noopener noreferrer">Shop on Depop ↗</a>'
+      + '<a class="btn btn-ghost" href="' + POSHMARK_URL + '" target="_blank" rel="noopener noreferrer">Shop on Poshmark ↗</a>'
       + '</div></div>';
     return;
   }
@@ -1113,7 +1289,7 @@ function renderGrid(){
     else btn = '<button class="add-btn" type="button" data-add="'+p.id+'">Add to bag</button>';
     return '<article class="card">'
       + '<div class="card-art" style="background:'+p.bg+'">'
-      + '<span class="one-tag">'+(p.sold?"Sold":"1 of 1")+'</span>'
+      + (p.sold ? '<span class="one-tag">Sold</span>' : '')
       + '<span class="price-tag">'+money(p.price)+'</span>'
       + ART[p.kind](p)
       + '</div>'
@@ -1137,7 +1313,7 @@ function renderGrid(){
 function renderCurrency(){
   var amts = document.querySelectorAll("[data-cad]");
   for(var i=0;i<amts.length;i++) amts[i].textContent = money(parseFloat(amts[i].getAttribute("data-cad")));
-  document.getElementById("priceRange").textContent = state.currency === "USD" ? "US$6–59" : "CA$8–82";
+  if(typeof updatePriceLabels === "function") updatePriceLabels();
   document.getElementById("currencyNote").hidden = state.currency !== "USD";
   document.getElementById("grandLabel").textContent = state.currency === "USD" ? "Total (approx. USD)" : "Total (CAD)";
 }
@@ -1153,7 +1329,7 @@ var rackSearch = document.getElementById("search");
 headerSearch.addEventListener("input", function(){ rackSearch.value = this.value; renderGrid(); });
 rackSearch.addEventListener("input", function(){ headerSearch.value = this.value; renderGrid(); });
 document.getElementById("headerSearchForm").addEventListener("submit", function(e){
-  e.preventDefault(); renderGrid(); scrollToShop();
+  e.preventDefault(); openCategory("all", "all", "all", true);
 });
 document.getElementById("sort").addEventListener("change", renderGrid);
 var masthead = document.getElementById("masthead");
@@ -1193,13 +1369,13 @@ function renderBag(){
   for(var ci=0;ci<counts.length;ci++) counts[ci].textContent = bag.length;
   var box = document.getElementById("bagItems");
   if(!bag.length){
-    box.innerHTML = '<div class="bag-empty"><div class="hand">your bag is empty, babe</div><p>One-of-one pieces wait for no one.</p></div>';
+    box.innerHTML = '<div class="bag-empty"><div class="hand">your bag is empty, babe</div><p>Your next favorite is waiting on the rack.</p></div>';
   } else {
     box.innerHTML = bag.map(function(id){
       var p = byId(id);
       return '<div class="bag-item">'
         + '<div class="thumb" style="background:'+p.bg+'">'+ART[p.kind](p)+'</div>'
-        + '<div class="info"><b>'+p.name+'</b><span>'+money(p.price)+' · 1 of 1</span>'
+        + '<div class="info"><b>'+p.name+'</b><span>'+money(p.price)+'</span>'
         + '<div class="bag-links">'
         + '<a href="' + DEPOP_URL + '" target="_blank" rel="noopener noreferrer">Depop ↗</a>'
         + '<a href="' + POSHMARK_URL + '" target="_blank" rel="noopener noreferrer">Poshmark ↗</a>'
@@ -1257,7 +1433,7 @@ function copyText(text, doneMsg){
 
 /* ticker — slow on purpose */
 (function(){
-  var items = ["New year closet clean-out","Join the P-nut club — 15% off your next purchase","One of one, always","Prices firm","Tracked shipping CA$15–20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
+  var items = ["Clothes with a past life, priced like a peanut","Join the P-nut club — 15% off your next purchase","This week's favorites are up top","Prices firm","Tracked shipping CA$15–20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
   var half = items.map(function(s){ return "<span>✦ "+s+"</span>"; }).join("");
   document.getElementById("ticker").innerHTML = half + half + half + half;
 })();
@@ -1362,6 +1538,192 @@ function showPopupWhenReady(){
   openPopup();
 }
 setTimeout(showPopupWhenReady, 45000);
+
+
+/* ---------- home / category page views ---------- */
+var PRICE_MIN = Math.min.apply(null, PRODUCTS.map(function(p){ return p.price; }));
+var PRICE_MAX = Math.max.apply(null, PRODUCTS.map(function(p){ return p.price; }));
+state.priceMin = PRICE_MIN; state.priceMax = PRICE_MAX;
+
+function showHome(scrollTarget){
+  document.getElementById("shop").hidden = true;
+  document.getElementById("homeView").hidden = false;
+  if(scrollTarget){
+    var el = document.getElementById(scrollTarget);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  } else window.scrollTo(0, 0);
+}
+function openCategory(audience, category, size, keepSearch){
+  state.audience = audience;
+  state.category = category || "all";
+  state.size = size || "all";
+  state.colour = "all"; state.aesthetic = "all"; state.detail = "all";
+  state.priceMin = PRICE_MIN; state.priceMax = PRICE_MAX;
+  if(!keepSearch){
+    document.getElementById("search").value = "";
+    document.getElementById("headerSearch").value = "";
+  }
+  document.getElementById("homeView").hidden = true;
+  document.getElementById("shop").hidden = false;
+  syncPriceSliders();
+  renderFilterOptions();
+  renderGrid();
+  window.scrollTo(0, 0);
+  document.getElementById("shopHeading").setAttribute("tabindex", "-1");
+  document.getElementById("shopHeading").focus({preventScroll:true});
+}
+document.getElementById("backHome").addEventListener("click", function(){ showHome(); });
+document.addEventListener("click", function(e){
+  var a = e.target.closest('a[href^="#"]');
+  if(!a) return;
+  var id = a.getAttribute("href").slice(1);
+  if(id === "shop"){ e.preventDefault(); openCategory("all"); }
+  else if(id === "top"){ e.preventDefault(); showHome(); }
+  else if(["blog","styling","faq","community","categories"].indexOf(id) !== -1){
+    e.preventDefault(); showHome(id);
+  }
+});
+
+/* ---------- sidebar filter dropdowns ---------- */
+function uniqueValues(getter){
+  var seen = {}, out = [];
+  PRODUCTS.forEach(function(p){
+    getter(p).forEach(function(v){ if(v && !seen[v]){ seen[v] = true; out.push(v); } });
+  });
+  return out.sort();
+}
+function filterGroups(){
+  return [
+    {key:"category", el:"filterCategory",
+     options:[{id:"all",label:"All"}].concat(CATEGORIES.map(function(c){ return {id:c.id,label:c.label}; }))},
+    {key:"size", el:"filterSize",
+     options:[{id:"all",label:"All"}].concat(SIZES.map(function(s){ return {id:s.id,label:s.label}; }))},
+    {key:"colour", el:"filterColour",
+     options:[{id:"all",label:"All"}].concat(uniqueValues(function(p){ return [p.colour]; }).map(function(v){ return {id:v,label:prettyTag(v)}; }))},
+    {key:"aesthetic", el:"filterAesthetic",
+     options:[{id:"all",label:"All"}].concat(uniqueValues(function(p){ return p.aesthetic; }).map(function(v){ return {id:v,label:prettyTag(v)}; }))},
+    {key:"detail", el:"filterDetail",
+     options:[{id:"all",label:"All"}].concat(uniqueValues(function(p){ return p.details; }).map(function(v){ return {id:v,label:prettyTag(v)}; }))}
+  ];
+}
+function renderFilterOptions(){
+  filterGroups().forEach(function(g){
+    document.getElementById(g.el).innerHTML = g.options.map(function(o){
+      return '<button class="opt-btn" type="button" data-filter-key="'+g.key+'" data-filter-value="'+o.id+'" aria-pressed="'+(state[g.key]===o.id)+'">'+o.label+'</button>';
+    }).join("");
+  });
+}
+document.getElementById("filters").addEventListener("click", function(e){
+  var b = e.target.closest("[data-filter-key]");
+  if(!b) return;
+  state[b.getAttribute("data-filter-key")] = b.getAttribute("data-filter-value");
+  renderFilterOptions();
+  renderGrid();
+});
+function updatePriceLabels(){
+  document.getElementById("priceMinLabel").textContent = money(state.priceMin);
+  document.getElementById("priceMaxLabel").textContent = money(state.priceMax);
+}
+function syncPriceSliders(){
+  var lo = document.getElementById("priceMin"), hi = document.getElementById("priceMax");
+  lo.min = PRICE_MIN; lo.max = PRICE_MAX; lo.value = state.priceMin;
+  hi.min = PRICE_MIN; hi.max = PRICE_MAX; hi.value = state.priceMax;
+  updatePriceLabels();
+}
+document.getElementById("priceMin").addEventListener("input", function(){
+  state.priceMin = Math.min(parseInt(this.value, 10), state.priceMax);
+  this.value = state.priceMin;
+  updatePriceLabels(); renderGrid();
+});
+document.getElementById("priceMax").addEventListener("input", function(){
+  state.priceMax = Math.max(parseInt(this.value, 10), state.priceMin);
+  this.value = state.priceMax;
+  updatePriceLabels(); renderGrid();
+});
+function resetFilters(){
+  state.category = "all"; state.size = "all"; state.colour = "all";
+  state.aesthetic = "all"; state.detail = "all";
+  state.priceMin = PRICE_MIN; state.priceMax = PRICE_MAX;
+  syncPriceSliders();
+  renderFilterOptions();
+  renderGrid();
+}
+document.getElementById("clearFilters").addEventListener("click", resetFilters);
+var filtersToggle = document.getElementById("filtersToggle");
+filtersToggle.addEventListener("click", function(){
+  var open = document.getElementById("filters").classList.toggle("open");
+  filtersToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  filtersToggle.textContent = open ? "Hide filters & sort ▴" : "Filters & sort ▾";
+});
+
+/* ---------- this week's favorites carousel ---------- */
+var carTrack = document.getElementById("carTrack");
+function renderCarousel(){
+  carTrack.innerHTML = FAVORITES.map(function(id){
+    var p = byId(id);
+    var btn = inBag(p.id)
+      ? '<button class="car-add" type="button" disabled>In your bag ✓</button>'
+      : '<button class="car-add" type="button" data-add-fav="'+p.id+'">Add to bag</button>';
+    return '<article class="car-slide">'
+      + '<button class="car-main" type="button" data-fav="'+p.id+'" aria-label="Shop '+p.name+'">'
+      + '<span class="car-art" style="background:'+p.bg+'">'+ART[p.kind](p)+'</span>'
+      + '<span class="car-name">'+p.name+'</span>'
+      + '<span class="car-meta">'+p.meta+' · tap to shop</span>'
+      + '</button>'
+      + '<div class="car-foot"><span class="car-price" data-cad="'+p.price+'">'+money(p.price)+'</span>'+btn+'</div>'
+      + '</article>';
+  }).join("");
+  document.getElementById("carDots").innerHTML =
+    FAVORITES.map(function(_, i){ return '<span'+(i===0?' class="on"':'')+'></span>'; }).join("");
+}
+function carStep(){
+  var slide = carTrack.querySelector(".car-slide");
+  return slide ? slide.offsetWidth + 16 : carTrack.clientWidth;
+}
+function carGo(dir){
+  var max = carTrack.scrollWidth - carTrack.clientWidth;
+  var next = carTrack.scrollLeft + dir * carStep();
+  if(next > max + 4) next = 0;
+  if(next < -4) next = max;
+  carTrack.scrollTo({left: next, behavior:"smooth"});
+}
+document.getElementById("carNext").addEventListener("click", function(){ carGo(1); });
+document.getElementById("carPrev").addEventListener("click", function(){ carGo(-1); });
+carTrack.addEventListener("scroll", function(){
+  var i = Math.round(carTrack.scrollLeft / carStep());
+  var dots = document.getElementById("carDots").children;
+  for(var d=0; d<dots.length; d++) dots[d].className = d === i ? "on" : "";
+}, {passive:true});
+carTrack.addEventListener("click", function(e){
+  var add = e.target.closest("[data-add-fav]");
+  if(add){
+    var p = byId(add.getAttribute("data-add-fav"));
+    if(p && !inBag(p.id)){
+      bag.push(p.id);
+      renderCarousel(); renderCurrency(); renderGrid(); renderBag();
+      toast(p.name.split("—")[0].trim() + " is in your bag");
+    }
+    return;
+  }
+  var main = e.target.closest("[data-fav]");
+  if(main){
+    var prod = byId(main.getAttribute("data-fav"));
+    if(prod) openCategory(prod.audience[0], prod.category);
+  }
+});
+var carPaused = false;
+carTrack.addEventListener("pointerenter", function(){ carPaused = true; });
+carTrack.addEventListener("pointerleave", function(){ carPaused = false; });
+carTrack.addEventListener("focusin", function(){ carPaused = true; });
+carTrack.addEventListener("focusout", function(){ carPaused = false; });
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  setInterval(function(){
+    if(!carPaused && !document.hidden && !document.getElementById("homeView").hidden) carGo(1);
+  }, 4500);
+}
+renderCarousel();
+syncPriceSliders();
+renderFilterOptions();
 
 renderCurrency();
 renderGrid();
