@@ -1137,33 +1137,33 @@ legend{letter-spacing:.1em;font-size:.78rem;color:var(--pink-deep)}
    rose gradient for buttons, charcoal on butter price tags. */
 :root{
   color-scheme:light;
-  --bg:#faf6ef; --panel:#fffdf8;
+  --bg:#FFF6E9; --panel:#FFFBF2;
   --ink:#3b3638; --muted:#6e6268;
-  --pink:#b76e79; --pink-deep:#9c5266; --pink-soft:#f4e3df;
-  --daff:#f2e3b3; --daff-soft:#faf2dc;
+  --pink:#E01E37; --pink-deep:#B30F27; --pink-soft:#FFE3E0;
+  --daff:#FFD23F; --daff-soft:#FFF3C4;
   --line:rgba(59,54,56,.10);
   --shadow:0 24px 55px rgba(156,82,102,.13),0 6px 18px rgba(59,54,56,.06);
   --shadow-sm:0 12px 32px rgba(156,82,102,.11),0 3px 10px rgba(59,54,56,.05);
   --shadow-pink:0 24px 55px rgba(183,110,121,.18),0 6px 18px rgba(59,54,56,.05);
   --shadow-lift:0 32px 70px rgba(156,82,102,.17),0 10px 24px rgba(59,54,56,.07);
-  --grad-pink:linear-gradient(120deg,#b76e79,#a85d70 55%,#9c5266);
-  --grad-soft:linear-gradient(150deg,#fffdf8 0%,#faf1ec 58%,#f4e3df 100%);
-  --grad-daff:linear-gradient(120deg,#faf2dc,#f2e3b3 60%,#ecd9a0);
-  --grad-text:linear-gradient(100deg,#9c5266,#ad6577 52%,#b76e79);
+  --grad-pink:linear-gradient(120deg,#E01E37,#a85d70 55%,#B30F27);
+  --grad-soft:linear-gradient(150deg,#FFFBF2 0%,#faf1ec 58%,#FFE3E0 100%);
+  --grad-daff:linear-gradient(120deg,#FFF3C4,#FFD23F 60%,#ecd9a0);
+  --grad-text:linear-gradient(100deg,#B30F27,#ad6577 52%,#E01E37);
   --halftone-pink:radial-gradient(rgba(183,110,121,.11) 1.3px,transparent 1.45px);
   --halftone-black:radial-gradient(rgba(59,54,56,.07) 1.2px,transparent 1.35px);
 }
 body{
   background-color:var(--bg);
   background-image:radial-gradient(rgba(183,110,121,.06) 1.3px,transparent 1.45px),
-    linear-gradient(180deg,#faf6ef 0%,#f8efe9 46%,#faf6ef 100%);
+    linear-gradient(180deg,#FFF6E9 0%,#f8efe9 46%,#FFF6E9 100%);
   background-size:28px 28px,100% 100%;
 }
 ::selection{background:var(--daff);color:var(--ink)}
 :focus-visible{outline-color:var(--pink-deep)}
 
 /* warm ivory surfaces where stark white used to sit */
-.masthead{background:linear-gradient(180deg,#fffdf8,#faf6ef)}
+.masthead{background:linear-gradient(180deg,#FFFBF2,#FFF6E9)}
 .search-form,.search-close,.currency-select,.lang-switch,.lang-switch button,
 .size-row button,.btn-ghost,.fav-caption,.car-btns button,.car-slide,
 .tile-unisex .tile-sub,.board,.cutout,.community .btn-ghost,
@@ -1206,16 +1206,16 @@ body{
 .masthead.search-open .search-toggle{color:#fffaf2}
 
 /* smooth ivory to blush to butter gradients */
-.mega-note{background:linear-gradient(150deg,#faf2dc,#f4e3df)}
-.closet-note{background:linear-gradient(120deg,#faf2dc,#f8ece8);color:var(--ink)}
-.car-art,.bag-item .thumb{background:linear-gradient(160deg,#f4e3df,#faf1ec)}
+.mega-note{background:linear-gradient(150deg,#FFF3C4,#FFE3E0)}
+.closet-note{background:linear-gradient(120deg,#FFF3C4,#f8ece8);color:var(--ink)}
+.car-art,.bag-item .thumb{background:linear-gradient(160deg,#FFE3E0,#faf1ec)}
 .tile-women{
   background-image:radial-gradient(rgba(183,110,121,.16) 1.5px,transparent 1.65px),
     linear-gradient(140deg,#faf1ec 0%,#eed3cd 58%,#e7c4c4 100%);
   background-size:18px 18px,100% 100%}
 .tile-unisex{
   background-image:var(--halftone-black),
-    linear-gradient(140deg,#fffdf8 0%,#faf2dc 70%,#f2e3b3 100%);
+    linear-gradient(140deg,#FFFBF2 0%,#FFF3C4 70%,#FFD23F 100%);
   background-size:20px 20px,100% 100%}
 .tile-art img{filter:drop-shadow(0 22px 26px rgba(156,82,102,.24))}
 .illustration-slot{
@@ -1225,32 +1225,32 @@ body{
   background-size:18px 18px,100% 100%}
 .illustration-slot::before,.cutout .tape{background:rgba(242,227,179,.8);box-shadow:0 4px 12px rgba(59,54,56,.08)}
 .illustration-slot svg path{stroke:#4a4245}
-.board-art.b1{background:linear-gradient(160deg,#f4e3df,#faf1ec)}
-.board-art.b2{background-image:var(--halftone-black),linear-gradient(160deg,#fffdf8,#faf1ec);background-size:20px 20px,100% 100%}
-.board-art.b3{background:linear-gradient(160deg,#faf2dc,#faf1ec)}
+.board-art.b1{background:linear-gradient(160deg,#FFE3E0,#faf1ec)}
+.board-art.b2{background-image:var(--halftone-black),linear-gradient(160deg,#FFFBF2,#faf1ec);background-size:20px 20px,100% 100%}
+.board-art.b3{background:linear-gradient(160deg,#FFF3C4,#faf1ec)}
 .cutout{box-shadow:0 16px 36px rgba(59,54,56,.12)}
 .styling-empty,.blog-empty{
-  background-image:var(--halftone-pink),linear-gradient(150deg,#fffdf8,#faf1ec 65%,#faf2dc);
+  background-image:var(--halftone-pink),linear-gradient(150deg,#FFFBF2,#faf1ec 65%,#FFF3C4);
   background-size:22px 22px,100% 100%}
 .empty-collage img{filter:drop-shadow(0 18px 22px rgba(156,82,102,.22))}
 .empty-cutout{filter:drop-shadow(0 14px 18px rgba(156,82,102,.22))}
 .community{
-  background-image:var(--halftone-pink),linear-gradient(140deg,#fffdf8 0%,#f8ece8 55%,#faf2dc 115%);
+  background-image:var(--halftone-pink),linear-gradient(140deg,#FFFBF2 0%,#f8ece8 55%,#FFF3C4 115%);
   background-size:24px 24px,100% 100%}
-.signup-result .code-box,.popup .code-box{background:linear-gradient(140deg,#faf2dc,#f4e3df)}
-.reach-row.email-row,.clear-filters{background:linear-gradient(120deg,#faf2dc,#f8ece8)}
+.signup-result .code-box,.popup .code-box{background:linear-gradient(140deg,#FFF3C4,#FFE3E0)}
+.reach-row.email-row,.clear-filters{background:linear-gradient(120deg,#FFF3C4,#f8ece8)}
 .empty{
-  background-image:var(--halftone-pink),linear-gradient(150deg,#fffdf8,#faf1ec);
+  background-image:var(--halftone-pink),linear-gradient(150deg,#FFFBF2,#faf1ec);
   background-size:22px 22px,100% 100%}
 .popup{
   box-shadow:0 40px 100px rgba(156,82,102,.30);
-  background-image:var(--halftone-pink),linear-gradient(160deg,#fffdf8,#f8ece8 70%,#faf2dc 125%);
+  background-image:var(--halftone-pink),linear-gradient(160deg,#FFFBF2,#f8ece8 70%,#FFF3C4 125%);
   background-size:24px 24px,100% 100%}
-.drawer{box-shadow:-30px 0 80px rgba(156,82,102,.20);background:linear-gradient(180deg,#fffdf8,#faf1ec)}
-.drawer-head{background:linear-gradient(120deg,#f8ece8,#faf2dc)}
-.toast{background:linear-gradient(120deg,#faf2dc,#f4e3df);color:var(--ink)}
-footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf1ec);background-size:28px 28px,100% 100%}
-.card-art{background:linear-gradient(160deg,#f4e3df,#faf1ec)}
+.drawer{box-shadow:-30px 0 80px rgba(156,82,102,.20);background:linear-gradient(180deg,#FFFBF2,#faf1ec)}
+.drawer-head{background:linear-gradient(120deg,#f8ece8,#FFF3C4)}
+.toast{background:linear-gradient(120deg,#FFF3C4,#FFE3E0);color:var(--ink)}
+footer{background-image:var(--halftone-pink),linear-gradient(180deg,#FFFBF2,#faf1ec);background-size:28px 28px,100% 100%}
+.card-art{background:linear-gradient(160deg,#FFE3E0,#faf1ec)}
 
 /* pale butter highlights and attention points */
 .hero .statement .hl{background:linear-gradient(transparent 70%,rgba(242,227,179,.9) 70%,rgba(242,227,179,.9) 96%,transparent 96%)}
@@ -1274,7 +1274,7 @@ footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf
 .badge.fb{background:var(--daff-soft);color:#7d6428}
 .buy-link{background:#faf1ec;color:var(--pink-deep);box-shadow:inset 0 0 0 1px rgba(183,110,121,.18)}
 .buy-link.depop{background:#faf1ec;color:var(--pink-deep)}
-.buy-link.posh{background:#faf2dc;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(196,164,92,.24)}
+.buy-link.posh{background:#FFF3C4;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(196,164,92,.24)}
 .buy-link:hover{background:var(--grad-daff);color:var(--ink)}
 
 /* soft charcoal where near-black gradients and overlays sat */
@@ -1296,7 +1296,7 @@ footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf
   .card{box-shadow:0 12px 30px rgba(156,82,102,.11)}
   .card:hover{box-shadow:0 12px 30px rgba(156,82,102,.11)}
   .filters.open{
-    background-image:var(--halftone-pink),linear-gradient(160deg,#fffdf8,#faf1ec);
+    background-image:var(--halftone-pink),linear-gradient(160deg,#FFFBF2,#faf1ec);
     background-size:24px 24px,100% 100%}
   .drawer{box-shadow:none}
 }
@@ -1311,7 +1311,7 @@ footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf
    bold label reads crisply. Palette, layout, copy and the phone
    header are untouched. */
 @media(min-width:761px){
-  .masthead{background:linear-gradient(180deg,#fffdf8,#fbf7f0)}
+  .masthead{background:linear-gradient(180deg,#FFFBF2,#fbf7f0)}
   .catband{background:rgba(251,247,240,.96)}
   .wordmark{color:#241f22;line-height:1}
   .wordmark .wm-top{color:#241f22;letter-spacing:.02em;line-height:1.04}
@@ -1325,15 +1325,15 @@ footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf
   .search-form input{color:#241f22;font-weight:600}
   .search-form input::placeholder{color:#65575e;font-weight:600;opacity:1}
   .search-go{color:#2a2326;font-size:.84rem;letter-spacing:.06em;line-height:1.2}
-  .search-go:hover{background:linear-gradient(120deg,#9c5266,#7f3a4f);color:#fffaf2}
+  .search-go:hover{background:linear-gradient(120deg,#B30F27,#7f3a4f);color:#fffaf2}
   .lang-switch{border-color:rgba(36,31,34,.18)}
   .lang-switch button{color:#241f22;font-size:.92rem;letter-spacing:.04em;line-height:1.2;padding:9px 13px}
   .lang-switch button:hover{color:#241f22}
   .lang-switch button[aria-pressed="true"]{
-    background:linear-gradient(120deg,#9c5266,#7f3a4f);color:#fffaf2}
+    background:linear-gradient(120deg,#B30F27,#7f3a4f);color:#fffaf2}
   .currency-select{border-color:rgba(36,31,34,.18);color:#241f22;font-size:.95rem;line-height:1.2;padding:10px 14px}
   .bag-btn{
-    background:linear-gradient(120deg,#9c5266,#7f3a4f);color:#fffaf2;
+    background:linear-gradient(120deg,#B30F27,#7f3a4f);color:#fffaf2;
     font-size:.92rem;letter-spacing:.06em;line-height:1.2}
   .bag-count-badge{color:#7f3a4f;font-weight:800}
   .cat-link{color:#241f22;font-size:1.08rem;letter-spacing:.045em;line-height:1.2;padding:16px 22px}
@@ -1372,16 +1372,16 @@ footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf
    Visual-only overrides: existing copy, layout, interactions and structure stay intact. */
 :root{
   color-scheme:light;
-  --bg:#F7F3EC;
-  --panel:#FFFCF7;
-  --ink:#302923;
-  --muted:#756B62;
-  --pink:#C97D87;
-  --pink-deep:#99545E;
-  --pink-soft:#F2E1E1;
-  --daff:#E9D69A;
-  --daff-soft:#F6EEDB;
-  --line:#51443B;
+  --bg:#FFF6E9;
+  --panel:#FFFBF2;
+  --ink:#141414;
+  --muted:#4A4440;
+  --pink:#E01E37;
+  --pink-deep:#B30F27;
+  --pink-soft:#FFE3E0;
+  --daff:#FFD23F;
+  --daff-soft:#FFF3C4;
+  --line:#141414;
   --shadow:5px 5px 0 rgba(81,68,59,.13);
   --shadow-sm:3px 3px 0 rgba(81,68,59,.12);
   --shadow-pink:5px 5px 0 rgba(153,84,94,.18);
@@ -1778,7 +1778,7 @@ body{background-color:#FFF6E9;color:#141414}
       <figure class="about-art">
         <div class="illustration-slot">
           <div class="slot-in">
-            <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 10c22 0 34 20 30 42-3 16-12 22-12 36 0 24-8 42-18 42S42 112 42 88c0-14-9-20-12-36C26 30 38 10 60 10z" fill="#f2e3b3" stroke="#3b3638" stroke-width="4"/><circle cx="48" cy="42" r="3.5" fill="#3b3638"/><circle cx="72" cy="42" r="3.5" fill="#3b3638"/><path d="M50 56q10 8 20 0" fill="none" stroke="#3b3638" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="76" r="3" fill="#b76e79"/><circle cx="78" cy="84" r="3" fill="#b76e79"/><circle cx="58" cy="102" r="3" fill="#b76e79"/><path d="M34 24q-8-12 4-18M86 24q8-12-4-18" fill="none" stroke="#3b3638" stroke-width="4" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 10c22 0 34 20 30 42-3 16-12 22-12 36 0 24-8 42-18 42S42 112 42 88c0-14-9-20-12-36C26 30 38 10 60 10z" fill="#FFD23F" stroke="#3b3638" stroke-width="4"/><circle cx="48" cy="42" r="3.5" fill="#3b3638"/><circle cx="72" cy="42" r="3.5" fill="#3b3638"/><path d="M50 56q10 8 20 0" fill="none" stroke="#3b3638" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="76" r="3" fill="#E01E37"/><circle cx="78" cy="84" r="3" fill="#E01E37"/><circle cx="58" cy="102" r="3" fill="#E01E37"/><path d="M34 24q-8-12 4-18M86 24q8-12-4-18" fill="none" stroke="#3b3638" stroke-width="4" stroke-linecap="round"/></svg>
             <span class="hand">my illustration of me<br>goes here</span>
             <small>dropping soon ✎</small>
           </div>
