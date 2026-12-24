@@ -572,6 +572,54 @@ legend{font-weight:700;padding:0 6px}
   .tile-art svg.small{display:none}
   .car-name{font-size:1.02rem}
 }
+
+/* ---------- closet note + about Peanut ---------- */
+.closet-note{
+  width:fit-content;max-width:100%;margin:2px auto 20px;text-align:center;
+  background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow-sm);padding:8px 22px 10px;transform:rotate(-1deg);
+  font-family:"Caveat","Segoe Script",cursive;font-weight:700;
+  font-size:clamp(1.35rem,3vw,1.65rem);line-height:1.15;text-wrap:balance}
+#about{padding:8px 0 34px}
+.about-box{
+  background:var(--panel);border:2.5px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow);padding:30px 34px 32px;
+  display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:36px;row-gap:20px;
+  grid-template-areas:"title title" "art copy";align-items:start}
+.about-box>h2{
+  grid-area:title;font-family:"Shrikhand",system-ui,sans-serif;font-weight:400;
+  font-size:clamp(1.9rem,4.2vw,2.8rem);line-height:1.1;color:var(--ink);text-wrap:balance}
+.about-art{grid-area:art;margin:0;transform:rotate(-1.2deg)}
+.illustration-slot{
+  position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;
+  background:var(--bg);border:2.5px dashed var(--line);border-radius:20px;padding:24px;text-align:center;
+  background-image:radial-gradient(var(--pink-soft) 1.6px,transparent 1.7px);background-size:22px 22px}
+.illustration-slot::before{
+  content:"";position:absolute;top:12px;left:50%;width:92px;height:24px;
+  transform:translateX(-50%) rotate(-3deg);
+  background:rgba(198,242,78,.85);border:1.5px solid rgba(25,20,35,.35)}
+.illustration-slot img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.illustration-slot .slot-in{display:grid;justify-items:center;gap:8px}
+.illustration-slot svg{width:96px;height:auto}
+.illustration-slot .hand{font-size:1.65rem;line-height:1.1;color:var(--ink)}
+.illustration-slot small{color:var(--muted);font-weight:600}
+.about-art figcaption{
+  font-family:"Caveat","Segoe Script",cursive;font-weight:700;font-size:1.35rem;
+  text-align:center;margin-top:10px;color:var(--peanut-deep);transform:rotate(-1deg)}
+.about-copy{grid-area:copy;min-width:0}
+.about-copy p{margin:0 0 16px;font-size:1.06rem;line-height:1.65;color:var(--muted)}
+.about-copy p b,.about-copy p strong{color:var(--ink)}
+.about-copy .star{background:var(--lime);color:#191423;font-weight:700;padding:1px 7px;border-radius:7px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.about-copy .signoff{
+  font-family:"Caveat","Segoe Script",cursive;font-weight:700;font-size:1.8rem;
+  color:var(--pink);margin:4px 0 0;transform:rotate(-2deg);transform-origin:left center}
+@media(max-width:760px){
+  .closet-note{width:auto;margin:0 2px 16px;padding:8px 16px 10px}
+  #about{padding:2px 0 28px}
+  .about-box{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "art" "copy";padding:24px 20px 26px;row-gap:18px;border-radius:24px}
+  .about-art{width:min(300px,86vw);margin:0 auto}
+  .about-copy p{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -661,6 +709,7 @@ legend{font-weight:700;padding:0 6px}
   </header>
 
   <section id="categories" aria-label="Shop by category">
+    <p class="closet-note">Since this is a closet clean out, unfortunately I do not have any men's clothing items :(</p>
     <div class="cat-tiles">
       <button class="cat-tile tile-women" type="button" data-open-category="women">
         <span>
@@ -682,6 +731,33 @@ legend{font-weight:700;padding:0 6px}
           <svg viewBox="0 0 120 110"><path d="M42 16l-20 14 8 34 10-4v38h40V60l10 4 8-34-20-14q-18 12-36 0z" fill="#8a5426" stroke="#191423" stroke-width="4"/><path d="M42 16q18 12 36 0l-4 14q-14 8-28 0z" fill="#f3e2c7" stroke="#191423" stroke-width="3"/><path d="M60 34v64" stroke="#191423" stroke-width="4"/><circle cx="60" cy="48" r="3" fill="#c6f24e"/><circle cx="60" cy="64" r="3" fill="#c6f24e"/><circle cx="60" cy="80" r="3" fill="#c6f24e"/></svg>
         </span>
       </button>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="about-box">
+      <h2 id="aboutTitle">A bit about me and my project</h2>
+
+      <!-- Peanut: drop your illustration in here — replace the .slot-in block
+           with <img src="assets/your-illustration.png" alt="Illustration of Peanut, by Peanut">
+           and swap the figcaption for its title. -->
+      <figure class="about-art">
+        <div class="illustration-slot">
+          <div class="slot-in">
+            <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 10c22 0 34 20 30 42-3 16-12 22-12 36 0 24-8 42-18 42S42 112 42 88c0-14-9-20-12-36C26 30 38 10 60 10z" fill="#e8a34c" stroke="#191423" stroke-width="4"/><circle cx="48" cy="42" r="3.5" fill="#191423"/><circle cx="72" cy="42" r="3.5" fill="#191423"/><path d="M50 56q10 8 20 0" fill="none" stroke="#191423" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="76" r="3" fill="#b96f1e"/><circle cx="78" cy="84" r="3" fill="#b96f1e"/><circle cx="58" cy="102" r="3" fill="#b96f1e"/><path d="M34 24q-8-12 4-18M86 24q8-12-4-18" fill="none" stroke="#191423" stroke-width="4" stroke-linecap="round"/></svg>
+            <span class="hand">my illustration of me<br>goes here</span>
+            <small>dropping soon ✎</small>
+          </div>
+        </div>
+        <figcaption>me, by me</figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <p><b>Hey, it's Peanut.</b> This year I had a goal: give the clothes I don't wear anymore a second life. And for my thrifted clothes? A third one.</p>
+        <p>Now, when family friends ask me, <b>“So what do you do, Peanut?”</b> I can proudly answer, <b>“Nothing much, just running a successful online business.”</b> I can proudly attest that such a statement makes you <span class="star">the star of the family function.</span></p>
+        <p>But truly, I wanted to create a business that feels down to earth and accessible, because it's literally being run by one person. I know what it's like to have a tight budget and still want to be stylish, so here's me passing it forward.</p>
+        <p class="signoff">— Peanut</p>
+      </div>
     </div>
   </section>
 
