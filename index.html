@@ -252,8 +252,16 @@ a.cutout:hover{outline:3px solid var(--pink);outline-offset:2px}
   position:absolute;top:14px;left:50%;transform:translateX(-50%) rotate(-3deg);
   background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;
   padding:5px 18px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;white-space:nowrap}
-.popup h2{font-size:2rem;margin:8px 0 10px}
+.popup h2{font-size:clamp(1.7rem,6vw,2.1rem);margin:6px 0 2px}
 .popup h2 .pink{color:var(--pink)}
+.popup .pop-offer{
+  font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;
+  font-size:clamp(4.2rem,19vw,6rem);line-height:.92;letter-spacing:-.01em;
+  color:var(--pink);transform:rotate(-2deg);margin:8px 0 2px}
+.popup .pop-offer-sub{
+  font-family:"Caveat","Segoe Script",cursive;font-weight:700;
+  font-size:clamp(1.55rem,6vw,1.9rem);line-height:1.1;color:var(--peanut-deep);
+  transform:rotate(-1deg);margin:0 0 16px}
 .popup p{color:var(--muted);margin:0 0 14px}
 .popup p b{color:var(--ink)}
 .popup .close-btn{position:absolute;top:12px;right:12px}
@@ -665,17 +673,17 @@ legend{font-weight:700;padding:0 6px}
 
     <div class="community" id="community">
       <div>
-        <span class="kicker">the peanut club ✦ community + loyalty</span>
-        <h3>Join the community. Post your own lookbook.</h3>
-        <p>This closet clean-out works better with witnesses. <b>Style a piece from the shop your way</b>, post your lookbook idea, and the best fits get featured right here in the styling guide for everyone to steal (respectfully).</p>
+        <span class="kicker">the P-nut club ✦ community + loyalty</span>
+        <h3>Join the P-nut club. Post your own lookbook.</h3>
+        <p>This closet clean-out works better with witnesses. <b>Style a piece from my closet your way</b>, post your lookbook idea, and I'll feature my favourite fits right here in the styling guide for everyone to steal (respectfully).</p>
         <ul>
-          <li><b>Post your look</b> — build it with the form, then send it over in a Depop or Poshmark message.</li>
+          <li><b>Post your look</b> — build it with the form, then send it over to me in a Depop or Poshmark message.</li>
           <li><b>Get featured</b> — favourite community looks join the collages above, with your handle on them.</li>
-          <li><b>First dibs energy</b> — follow the shops so new closet drops hit your feed before someone else grabs the one-of-one.</li>
-          <li><b>New here?</b> First purchase gets 15% off — grab the code below.</li>
+          <li><b>First dibs energy</b> — follow my shops so new closet drops hit your feed before someone else grabs the one-of-one.</li>
+          <li><b>Want a little treat?</b> Join the P-nut club and I'll send you 15% off your next purchase.</li>
         </ul>
         <div class="hero-ctas">
-          <button class="btn btn-primary" type="button" id="openPopupBtn">Get 15% off my first purchase</button>
+          <button class="btn btn-primary" type="button" id="openPopupBtn">Get 15% off my next purchase</button>
           <a class="btn btn-ghost" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Follow on Depop ↗</a>
         </div>
       </div>
@@ -876,27 +884,30 @@ legend{font-weight:700;padding:0 6px}
   </div>
 </aside>
 
-<!-- delayed first-purchase offer; signup posts to Mailchimp, code applied manually on Depop/Poshmark -->
+<!-- pops up ~45s in; signup posts to Mailchimp, code sorted out personally on Depop/Poshmark -->
 <div class="popup-overlay" id="popupOverlay" hidden>
   <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-    <span class="pop-sticker">15% OFF ✦ first purchase</span>
+    <span class="pop-sticker">hi, it's me ✦</span>
     <button class="close-btn" id="closePopup" type="button" aria-label="Close offer">✕</button>
-    <h2 id="popupTitle">Join the Peanut Club, get <span class="pink">15% off</span></h2>
-    <p>Drop your email for <b>15% off your first purchase</b> and first look at new closet drops.</p>
-    <p><b>Real talk:</b> this discount <b>won't apply automatically at checkout</b> on Depop or Poshmark. Mention your code in a message before you buy and it'll be sorted out with you directly.</p>
+    <h2 id="popupTitle">Join the <span class="pink">P-nut</span> club</h2>
+    <div class="pop-offer">15% OFF</div>
+    <p class="pop-offer-sub">your next purchase, btw</p>
+    <p>Drop your email and I'll send you <b>15% off your next purchase</b> — plus access to the exclusive content, aka <b>me writing little blog posts</b> about my closet, the outfits I'm spiralling over, and pieces before they disappear.</p>
+    <p>No big-company newsletter voice, promise. It's literally just me in my room doing my thing.</p>
+    <p class="fine" style="margin:0 0 16px"><b>P.S.</b> Since the actual buying happens over on Poshmark and Depop, once the code lands in your inbox, message it to me privately over there before you pay and we'll sort it out together, okay?</p>
     <form id="popupForm" action="https://github.us19.list-manage.com/subscribe/post?u=83481a9f1612aeaf73f4d2700&amp;id=8841a336d9&amp;f_id=00253ce3f0" method="post" target="_blank" rel="noopener">
       <input type="email" id="popupEmail" name="EMAIL" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required>
       <!-- Mailchimp honeypot: real people leave this empty -->
       <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_83481a9f1612aeaf73f4d2700_8841a336d9" tabindex="-1" value=""></div>
-      <button class="claim-btn" type="submit">Claim my 15% off</button>
+      <button class="claim-btn" type="submit">Send me my 15% off</button>
     </form>
     <div id="popupResult" hidden>
       <div class="code-box">
         <span class="code">PEANUT15</span>
-        <span>your first-purchase code</span>
+        <span>your code, P-nut — keep it somewhere safe</span>
       </div>
       <button class="claim-btn" type="button" id="copyCode" style="width:100%">Copy my code</button>
-      <p class="fine">You're joining the Peanut Club — Mailchimp opens in a new tab to finish your signup, so check your inbox if it asks you to confirm. Send <b>PEANUT15</b> in a Depop or Poshmark message before paying — the 15% comes off manually where the platform allows, not automatically at checkout.</p>
+      <p class="fine">You're in the P-nut club! Mailchimp opens in a new tab to finish your signup, so peek at your inbox if it asks you to confirm. Then message me <b>PEANUT15</b> privately on Depop or Poshmark before you pay and I'll sort your 15% off with you directly.</p>
     </div>
     <button class="no-thanks" id="noThanks" type="button">No thanks, I pay full peanut price</button>
   </div>
@@ -1243,7 +1254,7 @@ function copyText(text, doneMsg){
 
 /* ticker — slow on purpose */
 (function(){
-  var items = ["New year closet clean-out","15% off your first purchase","One of one, always","Prices firm","Tracked shipping CA$15–20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
+  var items = ["New year closet clean-out","Join the P-nut club — 15% off your next purchase","One of one, always","Prices firm","Tracked shipping CA$15–20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
   var half = items.map(function(s){ return "<span>✦ "+s+"</span>"; }).join("");
   document.getElementById("ticker").innerHTML = half + half + half + half;
 })();
@@ -1296,7 +1307,7 @@ document.getElementById("checkoutBtn").addEventListener("click", function(){
     var item = byId(sel.value);
     var idea = document.getElementById("lbIdea").value.trim();
     if(!idea){ toast("Tell us the outfit idea first, stylist"); document.getElementById("lbIdea").focus(); return; }
-    var post = "Peanut Club lookbook post from " + handle + "\n"
+    var post = "P-nut club lookbook post from " + handle + "\n"
       + "Styling: " + item.name + " (CA$" + item.price + ")\n"
       + "The fit: " + idea + "\n"
       + "Feature my look in the Million Dollar Peanut styling guide?";
@@ -1309,10 +1320,10 @@ document.getElementById("checkoutBtn").addEventListener("click", function(){
   });
 })();
 
-/* ---------- delayed 15% off popup ----------
-   Signup posts to Mailchimp in a new tab; the PEANUT15 code is
-   revealed here and applied manually on Depop/Poshmark, never
-   promised as an automatic checkout discount. */
+/* ---------- 15% off popup, ~45 seconds in ----------
+   Not right in your face the second you land. Signup posts to
+   Mailchimp in a new tab; the PEANUT15 code is revealed here and
+   sorted out personally in a Depop/Poshmark message. */
 var popupOverlay = document.getElementById("popupOverlay");
 var popupSeen = false;
 function openPopup(){
@@ -1339,11 +1350,15 @@ document.getElementById("popupForm").addEventListener("submit", function(){
   document.getElementById("copyCode").focus();
 });
 document.getElementById("copyCode").addEventListener("click", function(){
-  copyText("PEANUT15", "Code PEANUT15 copied — mention it before you buy");
+  copyText("PEANUT15", "Code PEANUT15 copied — message it to me before you buy");
 });
-setTimeout(function(){
-  if(!popupSeen && !drawer.classList.contains("open")) openPopup();
-}, 10000);
+function showPopupWhenReady(){
+  if(popupSeen) return;
+  /* if the bag drawer is open, wait a bit instead of jumping over it */
+  if(drawer.classList.contains("open")){ setTimeout(showPopupWhenReady, 5000); return; }
+  openPopup();
+}
+setTimeout(showPopupWhenReady, 45000);
 
 renderCurrency();
 renderGrid();
