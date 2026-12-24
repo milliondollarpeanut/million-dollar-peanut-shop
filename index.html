@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="google-site-verification" content="3-XmRp5xty_0rkPO_XEwiM4lqqwAugOIxEmCGnkn0WY" />
 <link rel="icon" href="data:,">
 <title>Million Dollar Peanut: Y2K &amp; Vintage Shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Dela+Gothic+One&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -621,6 +622,75 @@ html[lang="ru"] .pay-link,html[lang="fr"] .pay-link{white-space:normal;font-size
   html[lang="ru"] .hero .statement{font-size:clamp(2.35rem,11vw,3.1rem)}
   html[lang="fr"] .hero .statement{font-size:clamp(2.5rem,11.5vw,3.3rem)}
   html[lang="ru"] .tile-label,html[lang="fr"] .tile-label{font-size:1.95rem}
+}
+
+/* ---------- Russian typography ----------
+   Anton and Archivo have no Cyrillic, so Russian text used to fall
+   back to a default font. Dela Gothic One is the chunky poster
+   display face for Russian headlines (it runs wider and heavier
+   than Anton, so sizes step down a touch to keep the same poster
+   feel without overflowing), Manrope covers Russian body text,
+   and Caveat already ships Cyrillic for the handwritten bits.
+   English and French keep Anton, Archivo and Caveat as before. */
+html[lang="ru"] body{font-family:"Manrope",system-ui,sans-serif}
+html[lang="ru"] h1,html[lang="ru"] h2,html[lang="ru"] h3,
+html[lang="ru"] .wordmark .wm-top,html[lang="ru"] .cat-link,
+html[lang="ru"] .tile-label,html[lang="ru"] .stat b,
+html[lang="ru"] .car-price,html[lang="ru"] .price-tag,
+html[lang="ru"] .price-labels,html[lang="ru"] .step .num,
+html[lang="ru"] .filter-group summary,
+html[lang="ru"] .signup-result .code,html[lang="ru"] .popup .code-box .code,
+html[lang="ru"] .popup .pop-offer,html[lang="ru"] .totals .row.grand{
+  font-family:"Dela Gothic One","Manrope",system-ui,sans-serif;font-weight:400;letter-spacing:0}
+html[lang="ru"] h1,html[lang="ru"] h2,html[lang="ru"] h3{line-height:1.08}
+html[lang="ru"] .card-body h3{font-family:"Manrope",system-ui,sans-serif;font-weight:800;line-height:1.28}
+html[lang="ru"] .hero .statement{font-size:clamp(2.3rem,4.4vw,3.6rem);line-height:1.05}
+html[lang="ru"] .hero h1{font-size:clamp(2.2rem,5.6vw,3.6rem)}
+html[lang="ru"] .sec-head h2{font-size:clamp(1.85rem,3.9vw,2.85rem)}
+html[lang="ru"] .about-box>h2{font-size:clamp(1.7rem,3.7vw,2.55rem)}
+html[lang="ru"] .community h3{font-size:clamp(1.55rem,3.1vw,2.25rem);max-width:24ch}
+html[lang="ru"] .reach h2{font-size:clamp(1.55rem,3.1vw,2.15rem)}
+html[lang="ru"] .tile-label{font-size:clamp(1.65rem,2.9vw,2.45rem);line-height:1.05}
+html[lang="ru"] .wordmark .wm-top{font-size:clamp(1.02rem,2.15vw,1.5rem);letter-spacing:.01em}
+html[lang="ru"] .wordmark .wm-top em{letter-spacing:.1em}
+html[lang="ru"] .cat-link{font-size:.9rem;letter-spacing:.015em;padding:13px 15px}
+html[lang="ru"] .cat-link::after{left:13px;right:13px}
+html[lang="ru"] .mega h3{font-size:.8rem;letter-spacing:.04em}
+html[lang="ru"] .board-body h3{font-size:1.12rem}
+html[lang="ru"] .post h3,html[lang="ru"] .panel h3{font-size:1.28rem}
+html[lang="ru"] .step h3{font-size:1.18rem}
+html[lang="ru"] .drawer-head h2{font-size:1.55rem}
+html[lang="ru"] .popup h2{font-size:clamp(1.55rem,5.4vw,1.95rem)}
+html[lang="ru"] .filter-group summary{font-size:.94rem;letter-spacing:.02em}
+html[lang="ru"] .stat b{font-size:1.32rem}
+html[lang="ru"] .car-price{font-size:1.38rem}
+html[lang="ru"] .price-tag{font-size:.94rem;letter-spacing:.01em}
+html[lang="ru"] .price-labels{font-size:1.02rem}
+html[lang="ru"] .step .num{font-size:1.15rem}
+html[lang="ru"] .signup-result .code,html[lang="ru"] .popup .code-box .code{font-size:1.75rem;letter-spacing:.05em}
+html[lang="ru"] .popup .pop-offer{font-size:clamp(3.9rem,17vw,5.4rem)}
+html[lang="ru"] .totals .row.grand{font-size:1.22rem}
+@media(min-width:761px) and (max-width:1024px){
+  html[lang="ru"] .hero .statement{font-size:clamp(2.1rem,4.2vw,3rem)}
+  html[lang="ru"] .cat-link{font-size:.85rem;padding:12px 11px}
+}
+@media(max-width:760px){
+  html[lang="ru"] .hero .statement{font-size:clamp(1.95rem,9.2vw,2.65rem)}
+  html[lang="ru"] .tile-label{font-size:1.55rem}
+  html[lang="ru"] .wordmark .wm-top{font-size:.86rem}
+  html[lang="ru"] .wordmark .wm-top em{letter-spacing:.08em}
+  /* Dela is too wide for the five nav labels on a phone, so the
+     Russian nav switches to Oswald, a condensed Cyrillic poster
+     face that keeps the same size and one-row fit as English. */
+  html[lang="ru"] .cat-link{font-family:"Oswald","Manrope",system-ui,sans-serif;font-weight:600;font-size:.84rem;letter-spacing:.03em;padding:10px 6px;gap:4px}
+  html[lang="ru"] .cat-link::after{left:6px;right:6px}
+  html[lang="ru"] .cat-link .chev{font-size:.75rem}
+  html[lang="ru"] .drawer-head h2{font-size:1.4rem}
+}
+@media(max-width:380px){
+  html[lang="ru"] .wordmark .wm-top{font-size:.8rem}
+  html[lang="ru"] .cat-link{font-size:.8rem;padding:10px 5px}
+  html[lang="ru"] .cat-link::after{left:5px;right:5px}
 }
 </style>
 </head>
