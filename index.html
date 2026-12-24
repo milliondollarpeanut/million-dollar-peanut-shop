@@ -54,7 +54,7 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
 /* nav */
 nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1120px;margin:0 auto}
-.logo{font-family:"Baloo 2";font-weight:800;font-size:1.15rem;line-height:1;text-decoration:none;color:var(--ink)}
+.logo{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:1.15rem;line-height:1;text-decoration:none;color:var(--ink)}
 .logo em{color:var(--pink);font-style:normal}
 .nav-links{display:flex;gap:4px;margin-left:auto}
 .nav-links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:.92rem}
@@ -76,8 +76,8 @@ nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px soli
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}}
 .kicker{display:inline-block;background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.82rem;transform:rotate(-2deg);box-shadow:var(--shadow-sm)}
 .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;margin:16px 0 12px}
-.hero h1 .pink{color:var(--pink)}
-.hero h1 .peanut-word{color:var(--peanut-deep)}
+.hero h1 .pink{color:var(--pink);white-space:nowrap}
+.hero h1 .peanut-word{color:var(--peanut-deep);white-space:nowrap}
 .hero p.lede{font-size:1.12rem;color:var(--muted);max-width:34rem;margin:0 0 22px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;box-shadow:var(--shadow-sm);min-height:44px}
@@ -85,12 +85,12 @@ nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px soli
 .btn-primary{background:var(--pink);color:#fff}
 .btn-ghost{background:var(--panel);color:var(--ink)}
 .hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
-.stat b{font-family:"Baloo 2";font-size:1.5rem;display:block;line-height:1}
+.stat b{font-family:"Baloo 2",system-ui,sans-serif;font-size:1.5rem;display:block;line-height:1}
 .stat span{font-size:.82rem;color:var(--muted)}
 .hero-art{position:relative;text-align:center;padding-bottom:18px}
 .peanut-card{background:var(--panel);border:2.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:22px;transform:rotate(2deg)}
 .peanut-card svg{width:min(260px,70vw);height:auto}
-.hand{font-family:"Caveat",cursive;font-size:1.45rem;font-weight:700}
+.hand{font-family:"Caveat","Segoe Script",cursive;font-size:1.45rem;font-weight:700}
 .sticker{position:absolute;background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.82rem;box-shadow:var(--shadow-sm)}
 .sticker.s1{top:6px;left:6px;transform:rotate(-8deg);z-index:2}
 .sticker.s2{bottom:-14px;right:10px;background:var(--pink);color:#fff;transform:rotate(6deg);z-index:2}
@@ -118,7 +118,7 @@ section{padding:34px 0}
 .card{background:var(--panel);border:2.5px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
 .card-art{position:relative;aspect-ratio:4/3.4;display:grid;place-items:center;border-bottom:2.5px solid var(--line)}
 .card-art svg{width:62%;height:82%}
-.price-tag{position:absolute;top:12px;right:12px;background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-family:"Baloo 2";font-weight:800;transform:rotate(4deg)}
+.price-tag{position:absolute;top:12px;right:12px;background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;transform:rotate(4deg)}
 .one-tag{position:absolute;top:12px;left:12px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card-body h3{font-size:1.05rem;font-weight:700}
@@ -341,6 +341,74 @@ legend{font-weight:700;padding:0 6px}
   .hero h1{font-size:2.15rem}
   .chip{font-size:.86rem}
   .card-body h3{font-size:.9rem}
+}
+
+/* ---------- tablets & small laptops ---------- */
+@media(min-width:761px) and (max-width:1024px){
+  .hero{gap:32px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .card-art{aspect-ratio:16/11}
+  .card-art svg{width:auto;height:80%}
+  .steps,.split{align-items:start}
+}
+
+/* ---------- computer ---------- */
+@media(min-width:1025px){
+  .wrap{max-width:1180px;padding:0 28px}
+  .nav-in{max-width:1180px;padding:14px 28px}
+  .logo{font-size:1.35rem}
+  .nav-links a{font-size:.98rem;padding:10px 14px}
+
+  /* hero: two balanced columns, card hugs the mascot */
+  .hero{
+    grid-template-columns:minmax(0,1.08fr) minmax(320px,.72fr);
+    gap:56px;padding:56px 0 48px}
+  .hero h1{font-size:4.25rem;line-height:1.04;letter-spacing:-.015em;margin:18px 0 14px}
+  .hero p.lede{font-size:1.15rem;max-width:36rem}
+  .hero-stats{
+    display:grid;grid-template-columns:1.45fr 1fr .8fr;gap:22px;
+    max-width:580px;margin-top:32px;padding-top:22px;
+    border-top:2px dashed var(--line)}
+  .stat span{display:block;line-height:1.4;margin-top:4px}
+  .hero-art{padding:12px 8px 26px}
+  .peanut-card{max-width:384px;margin:0 auto;padding:28px 24px 22px}
+  .peanut-card svg{width:232px}
+  .peanut-card .hand{font-size:1.7rem;margin-top:4px}
+  .sticker{font-size:.88rem;padding:6px 16px}
+  .sticker.s1{top:2px;left:22px}
+  .sticker.s2{bottom:4px;right:22px}
+
+  section{padding:46px 0}
+  .sec-note{margin-bottom:24px}
+
+  /* filters: one tidy row, search gets the spare room */
+  .controls{
+    display:grid;gap:10px;margin-bottom:24px;
+    grid-template-columns:auto auto auto auto minmax(180px,1fr) 196px auto}
+  .controls input[type="search"],.controls select{width:100%;min-width:0}
+  .result-count{margin:0;white-space:nowrap}
+
+  /* rack: 3 across, so nine pieces make a clean 3 × 3
+     instead of a fourth row with one lonely card */
+  .grid{grid-template-columns:repeat(3,1fr);gap:24px}
+  .card-art{aspect-ratio:16/10}
+  .card-art svg{width:auto;height:80%}
+  .card-body{padding:16px 18px 18px;gap:7px}
+  .card-body h3{font-size:1.12rem;line-height:1.25}
+
+  /* boxes hug their words instead of stretching to match
+     the tallest neighbour and sitting half-empty */
+  .steps,.split{align-items:start;gap:24px}
+  .step,.panel{padding:26px}
+  .behind{padding:42px}
+  .behind h2{font-size:2.3rem}
+  .behind .sec-note{margin:8px 0 28px}
+  .behind-grid{gap:28px 36px}
+
+  /* questions in two columns instead of six very wide bars */
+  #faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #faq .sec-head{grid-column:1/-1;margin-bottom:4px}
+  #faq details{margin:0}
 }
 </style>
 </head>
