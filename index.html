@@ -47,7 +47,7 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
 /* ticker */
 .ticker{background:var(--ink);color:var(--lime);overflow:hidden;padding:8px 0;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 @media (prefers-color-scheme:dark){.ticker{background:#000}}
-.ticker-track{display:inline-block;animation:tick 28s linear infinite}
+.ticker-track{display:inline-block;animation:tick 90s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
 .ticker span{margin:0 18px}
 
@@ -397,7 +397,7 @@ legend{font-weight:700;padding:0 6px}
         </svg>
         <div class="hand">the peanut herself</div>
       </div>
-      <span class="sticker s2">Montreal / Châteauguay</span>
+      <span class="sticker s2">Montreal closet clean-out</span>
     </div>
   </header>
 
@@ -439,7 +439,7 @@ legend{font-weight:700;padding:0 6px}
       <div class="step">
         <div class="num">3</div>
         <h3>Pickup or shipping</h3>
-        <p>Pickup in the Châteauguay J6K area any day, or in Montreal at Snowdon or McGill station when she's in town. Shipping is tracked: $15 for small items, $20 for jackets and denim.</p>
+        <p>Shipping is tracked: $15 for small items, $20 for jackets and denim. Where pickup is offered on a listing, the details are arranged privately in messages on Depop or Poshmark.</p>
       </div>
     </div>
   </section>
@@ -449,8 +449,7 @@ legend{font-weight:700;padding:0 6px}
       <div class="panel">
         <h3>Pickup &amp; shipping, plainly</h3>
         <ul>
-          <li><b>Châteauguay (J6K area)</b> — preferred, any day. Exact spot arranged in messages, never posted publicly.</li>
-          <li><b>Snowdon or McGill station</b> — when she's already heading into Montreal, so availability is more limited.</li>
+          <li><b>Pickup, where offered</b> — arranged privately in messages on Depop or Poshmark. Exact details are never posted publicly on this site.</li>
           <li><b>Tracked shipping</b> — $15 small items, $20 jackets &amp; denim, anywhere the platforms ship.</li>
           <li><b>Prices are firm.</b> The sticker is the sticker, peanut-priced already.</li>
         </ul>
@@ -467,7 +466,7 @@ legend{font-weight:700;padding:0 6px}
           <a class="copy-btn" href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">Open Poshmark ↗</a>
         </div>
         <div class="handle-row">
-          <div><span class="where">Facebook Marketplace</span><br><span class="at">Montreal / Châteauguay listings</span></div>
+          <div><span class="where">Facebook Marketplace</span><br><span class="at">Local listings</span></div>
           <span class="badge fb">local pickup</span>
         </div>
       </div>
@@ -503,7 +502,7 @@ legend{font-weight:700;padding:0 6px}
     <div class="sec-head"><h2>Questions</h2></div>
     <details>
       <summary>Is it still available?</summary>
-      <p>If it's on the rack, yes. Pieces come down as they sell — the Danier leather jacket already found its person, so it's off the rack for good.</p>
+      <p>If it's on the rack, yes. Everything here is one of one, so once a piece sells it's gone for good and comes off the rack.</p>
     </details>
     <details>
       <summary>Where do I actually pay?</summary>
@@ -514,8 +513,8 @@ legend{font-weight:700;padding:0 6px}
       <p>Prices are firm. Most pieces sit between $8 and $35, which is already thrift-store money for hand-picked vintage.</p>
     </details>
     <details>
-      <summary>Where do we meet?</summary>
-      <p>Châteauguay J6K area any day, or Snowdon / McGill station in Montreal on days she's in town. The exact spot gets arranged privately in messages.</p>
+      <summary>How do I get my piece?</summary>
+      <p>Tracked shipping is $15 for small items and $20 for jackets and denim. Where pickup is offered on a listing, the details get arranged privately in messages on Depop or Poshmark — nothing exact is posted here.</p>
     </details>
     <details>
       <summary>What about sizes and measurements?</summary>
@@ -533,7 +532,7 @@ legend{font-weight:700;padding:0 6px}
   <div class="wrap foot">
     <div>
       <div class="hand">million dollar peanut</div>
-      <div>Y2K &amp; vintage, Montreal / Châteauguay · Depop @milliondollarpeanut · Poshmark @mdpeanut</div>
+      <div>Y2K &amp; vintage · Depop @milliondollarpeanut · Poshmark @mdpeanut</div>
     </div>
     <div>One of one, priced like a peanut.</div>
   </div>
@@ -551,7 +550,7 @@ legend{font-weight:700;padding:0 6px}
       <legend>How are you getting it?</legend>
       <label class="radio-row">
         <input type="radio" name="delivery" value="pickup" checked>
-        <span><b>Pickup — free</b><small>Châteauguay J6K any day, or Snowdon / McGill when she's in Montreal</small></span>
+        <span><b>Pickup — free</b><small>Where offered — details arranged privately in messages on Depop or Poshmark</small></span>
       </label>
       <label class="radio-row">
         <input type="radio" name="delivery" value="shipping">
@@ -721,7 +720,7 @@ function buildOrderMessage(){
   if(deliveryMode()==="shipping"){
     lines.push("Tracked shipping (" + money(t.ship) + ") please.");
   } else {
-    lines.push("Pickup please — Châteauguay J6K, or Snowdon / McGill if you're in Montreal.");
+    lines.push("Pickup please — happy to arrange the details with you in messages.");
   }
   lines.push("Total: " + money(t.grand) + " CAD. Is it still available?");
   return lines.join("\n");
@@ -752,9 +751,9 @@ function copyText(text, doneMsg){
 
 /* ticker */
 (function(){
-  var items = ["One of one, always","Prices firm","Pickup Châteauguay J6K","Snowdon / McGill in Montreal","Tracked shipping $15–$20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
+  var items = ["One of one, always","Prices firm","Tracked shipping $15–$20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
   var half = items.map(function(s){ return "<span>✦ "+s+"</span>"; }).join("");
-  document.getElementById("ticker").innerHTML = half + half;
+  document.getElementById("ticker").innerHTML = half + half + half + half;
 })();
 
 /* filters */
