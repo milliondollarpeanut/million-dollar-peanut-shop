@@ -1300,6 +1300,73 @@ footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf
     background-size:24px 24px,100% 100%}
   .drawer{box-shadow:none}
 }
+
+/* ---------- desktop header readability ----------
+   The premium palette softened the masthead too far: the wordmark
+   second line was a pale rose gradient, the tagline sat in muted
+   grey, and the nav and controls were small, widely tracked bold
+   text on ivory. On desktop widths only, header text goes to a
+   deeper warm charcoal and a deeper solid rose, a step larger,
+   with tighter tracking and a little more line height, so every
+   bold label reads crisply. Palette, layout, copy and the phone
+   header are untouched. */
+@media(min-width:761px){
+  .masthead{background:linear-gradient(180deg,#fffdf8,#fbf7f0)}
+  .catband{background:rgba(251,247,240,.96)}
+  .wordmark{color:#241f22;line-height:1}
+  .wordmark .wm-top{color:#241f22;letter-spacing:.02em;line-height:1.04}
+  .wordmark .wm-top em{
+    color:#8e4459;background:none;
+    -webkit-background-clip:border-box;background-clip:border-box;
+    -webkit-text-fill-color:#8e4459;
+    letter-spacing:.14em;line-height:1.06;margin-top:2px}
+  .wordmark .wm-sub{color:#54484e;letter-spacing:.015em;line-height:1.2;margin-top:7px}
+  .search-form{border-color:rgba(36,31,34,.18);color:#241f22}
+  .search-form input{color:#241f22;font-weight:600}
+  .search-form input::placeholder{color:#65575e;font-weight:600;opacity:1}
+  .search-go{color:#2a2326;font-size:.84rem;letter-spacing:.06em;line-height:1.2}
+  .search-go:hover{background:linear-gradient(120deg,#9c5266,#7f3a4f);color:#fffaf2}
+  .lang-switch{border-color:rgba(36,31,34,.18)}
+  .lang-switch button{color:#241f22;font-size:.92rem;letter-spacing:.04em;line-height:1.2;padding:9px 13px}
+  .lang-switch button:hover{color:#241f22}
+  .lang-switch button[aria-pressed="true"]{
+    background:linear-gradient(120deg,#9c5266,#7f3a4f);color:#fffaf2}
+  .currency-select{border-color:rgba(36,31,34,.18);color:#241f22;font-size:.95rem;line-height:1.2;padding:10px 14px}
+  .bag-btn{
+    background:linear-gradient(120deg,#9c5266,#7f3a4f);color:#fffaf2;
+    font-size:.92rem;letter-spacing:.06em;line-height:1.2}
+  .bag-count-badge{color:#7f3a4f;font-weight:800}
+  .cat-link{color:#241f22;font-size:1.08rem;letter-spacing:.045em;line-height:1.2;padding:16px 22px}
+  .cat-link:hover,.cat-link[aria-expanded="true"]{color:#7f3a4f}
+  .cat-link .chev{color:#8e4459;font-size:.85rem}
+  .mega h3{color:#7f3a4f;font-size:.8rem;letter-spacing:.12em;line-height:1.3}
+  .mega-list button{color:#241f22;font-weight:700;line-height:1.35}
+  /* French nav labels run longer, Russian Dela Gothic runs wider:
+     both step down a touch so the band stays on one row. */
+  html[lang="fr"] .cat-link{font-size:1.02rem;padding:16px 18px}
+  html[lang="ru"] .wordmark .wm-top{letter-spacing:.005em}
+  html[lang="ru"] .wordmark .wm-top em{letter-spacing:.08em}
+  html[lang="ru"] .cat-link{font-size:.98rem;letter-spacing:.01em;padding:16px 16px}
+  html[lang="ru"] .cat-link::after{left:16px;right:16px}
+}
+@media(min-width:1025px){
+  .wordmark .wm-top{font-size:clamp(1.5rem,2.9vw,2.05rem)}
+  .wordmark .wm-sub{font-size:1.38rem}
+  html[lang="ru"] .wordmark .wm-top{font-size:clamp(1.15rem,2.3vw,1.6rem)}
+}
+@media(min-width:761px) and (max-width:1024px){
+  .wordmark .wm-top{font-size:1.32rem}
+  .wordmark .wm-sub{font-size:1.12rem}
+  html[lang="ru"] .wordmark .wm-top{font-size:1.05rem}
+  .lang-switch button{font-size:.86rem;padding:8px 10px}
+  .currency-select{font-size:.88rem;padding:9px 10px}
+  .bag-btn{font-size:.86rem;padding:10px 14px}
+  .search-go{font-size:.8rem;padding:7px 13px}
+  .cat-link{font-size:1rem;padding:15px 16px}
+  html[lang="fr"] .cat-link{font-size:.96rem;padding:15px 13px}
+  html[lang="ru"] .cat-link{font-size:.9rem;padding:15px 12px}
+  html[lang="ru"] .cat-link::after{left:12px;right:12px}
+}
 </style>
 </head>
 <body>
