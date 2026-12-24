@@ -1764,6 +1764,37 @@ input[type="range"]{accent-color:#C8102E}
   .about-box::after,.community::after{opacity:.18}
 }
 
+
+/* ===== Final fixes: tiles, buttons, step numbers ===== */
+:root{--treat-grad:linear-gradient(120deg,#FFF6E9,#F26D6D 60%,#FFF6E9);--cherry-grad:linear-gradient(120deg,#F26D6D,#C8102E 62%)}
+/* 1. Category tiles: clean rounded rectangles, nothing cropped */
+.cat-tile{border-radius:28px;overflow:visible;min-height:244px;padding:34px}
+.cat-tile>span:first-child{max-width:58%}
+.tile-label{white-space:normal;overflow:visible}
+.tile-art{height:92%;right:18px;top:50%}
+.tile-art img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.tile-art img.small{height:58%;margin-right:-40px}
+@media(max-width:1024px){.tile-art{height:88%;right:14px}.tile-art img.small{display:none}.cat-tile>span:first-child{max-width:60%}}
+@media(max-width:760px){.cat-tile{border-radius:24px;min-height:190px;padding:26px 20px}.tile-art{height:84%;right:12px}.cat-tile>span:first-child{max-width:58%}}
+/* 2. Buttons: primary = treat gradient, secondary = solid cherry */
+.btn-primary,.bag-btn,.floating-bag,.add-btn,.car-add,.claim-btn,.popup .claim-btn,.checkout-btn,.copy-btn,.email-signup button,.filters-toggle,.mega-note button,.reach-row a.reach-link,.pay-link.depop,.search-go{background:var(--treat-grad);color:#141414;border:1px solid #C8102E;border-radius:999px;box-shadow:0 12px 28px rgba(200,16,46,.20);font-weight:800}
+.btn-primary:hover,.bag-btn:hover,.floating-bag:hover,.add-btn:hover,.car-add:hover,.claim-btn:hover,.popup .claim-btn:hover,.checkout-btn:hover,.copy-btn:hover,.email-signup button:hover,.filters-toggle:hover,.mega-note button:hover,.reach-row a.reach-link:hover,.pay-link.depop:hover,.search-go:hover{background:var(--cherry-grad);color:#FFFFFF;border-color:#C8102E;transform:translateY(-2px)}
+.btn-ghost,.back-btn,.clear-filters,.no-thanks,.pay-link.posh,.search-toggle,.search-close,.close-btn,.opt-btn,.size-row button,.car-btns button,.lang-switch button,.currency-select{background:#C8102E;color:#FFFFFF;border:1px solid #C8102E;border-radius:999px;box-shadow:none;font-weight:800}
+.btn-ghost:hover,.back-btn:hover,.clear-filters:hover,.no-thanks:hover,.pay-link.posh:hover,.search-toggle:hover,.search-close:hover,.close-btn:hover,.opt-btn:hover,.size-row button:hover,.car-btns button:hover,.lang-switch button:hover,.currency-select:hover{background:var(--treat-grad);color:#141414;border-color:#C8102E}
+.opt-btn.on,.opt-btn[aria-pressed="true"],.lang-switch button[aria-pressed="true"],.lang-switch button.on{background:var(--treat-grad);color:#141414;border-color:#C8102E}
+.cat-link{color:#141414;background:transparent}
+.cat-link:hover{color:#C8102E}
+.cat-link::after{background:var(--cherry-grad)}
+.buy-link{background:#C8102E;color:#FFFFFF;border:1px solid #C8102E;border-radius:999px}
+.buy-link:hover{background:var(--treat-grad);color:#141414}
+.foot nav a,.foot a{color:#FFF6E9}
+.foot nav a:hover,.foot a:hover{color:#F26D6D}
+.bag-count-badge{background:#FFFFFF;color:#C8102E;border:1px solid #C8102E}
+/* 3. Step numbers always visible */
+.step{overflow:visible}
+.step .num{display:grid;place-items:center;width:56px;height:56px;min-width:56px;border-radius:50%;background:#C8102E;color:#FFFFFF;border:2px solid #141414;font-family:"Anton",sans-serif;font-size:1.6rem;line-height:1;margin:0 0 16px;box-shadow:0 10px 24px rgba(200,16,46,.28);opacity:1;visibility:visible;position:relative;z-index:2}
+.step:nth-child(2) .num,.step:nth-child(3) .num{background:#C8102E;color:#FFFFFF}
+@media(max-width:760px){.step{padding:24px 20px;overflow:visible}.step .num{width:52px;height:52px;min-width:52px;font-size:1.5rem;margin-bottom:14px}}
 </style>
 </head>
 <body>
