@@ -1122,6 +1122,184 @@ legend{letter-spacing:.1em;font-size:.78rem;color:var(--pink-deep)}
   .cat-link{font-size:.86rem;padding:12px 7px;letter-spacing:.04em}
   .cat-link::after{left:7px;right:7px}
 }
+
+/* ---------- premium colour palette ----------
+   Colours only, on top of the premium editorial layer above:
+   layout, copy, products and behaviour are untouched. Hot pink
+   becomes dusty rose / ballet slipper pink, stark white becomes
+   warm ivory like the Swiss fashion posters, pure black becomes
+   soft warm charcoal, and bright daffodil becomes pale butter
+   yellow. Gradients run ivory to blush to butter, halftone dots
+   stay subtle in rose and charcoal, and shadows are soft and
+   diffused with a rose tint. Forced light, no dark theme.
+   Contrast: charcoal body text on ivory, deep rose for small
+   accent text and links, warm white on the deeper end of the
+   rose gradient for buttons, charcoal on butter price tags. */
+:root{
+  color-scheme:light;
+  --bg:#faf6ef; --panel:#fffdf8;
+  --ink:#3b3638; --muted:#6e6268;
+  --pink:#b76e79; --pink-deep:#9c5266; --pink-soft:#f4e3df;
+  --daff:#f2e3b3; --daff-soft:#faf2dc;
+  --line:rgba(59,54,56,.10);
+  --shadow:0 24px 55px rgba(156,82,102,.13),0 6px 18px rgba(59,54,56,.06);
+  --shadow-sm:0 12px 32px rgba(156,82,102,.11),0 3px 10px rgba(59,54,56,.05);
+  --shadow-pink:0 24px 55px rgba(183,110,121,.18),0 6px 18px rgba(59,54,56,.05);
+  --shadow-lift:0 32px 70px rgba(156,82,102,.17),0 10px 24px rgba(59,54,56,.07);
+  --grad-pink:linear-gradient(120deg,#b76e79,#a85d70 55%,#9c5266);
+  --grad-soft:linear-gradient(150deg,#fffdf8 0%,#faf1ec 58%,#f4e3df 100%);
+  --grad-daff:linear-gradient(120deg,#faf2dc,#f2e3b3 60%,#ecd9a0);
+  --grad-text:linear-gradient(100deg,#9c5266,#ad6577 52%,#b76e79);
+  --halftone-pink:radial-gradient(rgba(183,110,121,.11) 1.3px,transparent 1.45px);
+  --halftone-black:radial-gradient(rgba(59,54,56,.07) 1.2px,transparent 1.35px);
+}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(183,110,121,.06) 1.3px,transparent 1.45px),
+    linear-gradient(180deg,#faf6ef 0%,#f8efe9 46%,#faf6ef 100%);
+  background-size:28px 28px,100% 100%;
+}
+::selection{background:var(--daff);color:var(--ink)}
+:focus-visible{outline-color:var(--pink-deep)}
+
+/* warm ivory surfaces where stark white used to sit */
+.masthead{background:linear-gradient(180deg,#fffdf8,#faf6ef)}
+.search-form,.search-close,.currency-select,.lang-switch,.lang-switch button,
+.size-row button,.btn-ghost,.fav-caption,.car-btns button,.car-slide,
+.tile-unisex .tile-sub,.board,.cutout,.community .btn-ghost,
+.email-signup input[type="email"],.step,.handle-row,details,.reach-row,
+.back-btn,.filter-group,.filter-group select,.opt-btn,
+.controls select,.controls input[type="search"],.card,.badge,
+.popup input[type="email"],.close-btn,.bag-item,fieldset,
+.drawer-foot,.checkout-btn,.order-msg{background-color:var(--panel)}
+.catband{background:rgba(250,246,239,.9);box-shadow:0 10px 30px rgba(59,54,56,.05)}
+.mega-list button:hover{background:var(--panel);box-shadow:0 6px 18px rgba(156,82,102,.09)}
+.search-form,.currency-select,.lang-switch{box-shadow:0 8px 24px rgba(156,82,102,.08)}
+.bag-count-badge{background:#fffaf2;color:var(--pink-deep)}
+.post:nth-child(3) .post-tag{background:var(--panel)}
+.checkout-btn:hover,.checkout-btn[disabled]{background:#faf1ec}
+.add-btn[disabled],.car-add[disabled]{background:var(--pink-soft);color:var(--muted)}
+
+/* dusty rose buttons and accents, warm white lettering */
+.bag-btn,.btn-primary,.car-add,.add-btn,.copy-btn,.reach-row a.reach-link,
+.mega-note button,.tile-women .tile-sub,.shop-tag,.filters-toggle,
+.popup .claim-btn,.pay-link.depop,.floating-bag,.pill .x,
+.lang-switch button[aria-pressed="true"],.opt-btn[aria-pressed="true"],
+.post:nth-child(2) .post-tag,.step .num{color:#fffaf2}
+.bag-btn{box-shadow:0 12px 28px rgba(168,93,112,.30)}
+.bag-btn:hover{box-shadow:0 18px 36px rgba(168,93,112,.36)}
+.bag-btn:active{box-shadow:0 8px 20px rgba(168,93,112,.27)}
+.btn-primary{box-shadow:0 14px 32px rgba(168,93,112,.32)}
+.btn-primary:hover{box-shadow:0 20px 42px rgba(168,93,112,.38)}
+.car-add,.add-btn,.copy-btn,.reach-row a.reach-link,.mega-note button,
+.filters-toggle,.popup .claim-btn,.pay-link.depop{
+  box-shadow:0 10px 24px rgba(168,93,112,.30)}
+.car-add:hover,.add-btn:hover,.copy-btn:hover,.reach-row a.reach-link:hover{
+  box-shadow:0 16px 32px rgba(168,93,112,.36)}
+.shop-tag{box-shadow:0 8px 20px rgba(168,93,112,.32)}
+.lang-switch button[aria-pressed="true"],.opt-btn[aria-pressed="true"]{
+  box-shadow:0 6px 16px rgba(168,93,112,.32)}
+.step .num{box-shadow:0 12px 26px rgba(168,93,112,.32)}
+.floating-bag{box-shadow:0 16px 38px rgba(168,93,112,.38)}
+.search-go:hover,.size-row button:hover,.car-btns button:hover,
+.back-btn:hover,.close-btn:hover,.email-signup button:hover{color:#fffaf2}
+.masthead.search-open .search-toggle{color:#fffaf2}
+
+/* smooth ivory to blush to butter gradients */
+.mega-note{background:linear-gradient(150deg,#faf2dc,#f4e3df)}
+.closet-note{background:linear-gradient(120deg,#faf2dc,#f8ece8);color:var(--ink)}
+.car-art,.bag-item .thumb{background:linear-gradient(160deg,#f4e3df,#faf1ec)}
+.tile-women{
+  background-image:radial-gradient(rgba(183,110,121,.16) 1.5px,transparent 1.65px),
+    linear-gradient(140deg,#faf1ec 0%,#eed3cd 58%,#e7c4c4 100%);
+  background-size:18px 18px,100% 100%}
+.tile-unisex{
+  background-image:var(--halftone-black),
+    linear-gradient(140deg,#fffdf8 0%,#faf2dc 70%,#f2e3b3 100%);
+  background-size:20px 20px,100% 100%}
+.tile-art img{filter:drop-shadow(0 22px 26px rgba(156,82,102,.24))}
+.illustration-slot{
+  box-shadow:inset 0 0 0 1px rgba(255,253,248,.7),0 16px 36px rgba(156,82,102,.13);
+  background-image:radial-gradient(rgba(183,110,121,.15) 1.5px,transparent 1.65px),
+    linear-gradient(160deg,#faf1ec,#eed3cd);
+  background-size:18px 18px,100% 100%}
+.illustration-slot::before,.cutout .tape{background:rgba(242,227,179,.8);box-shadow:0 4px 12px rgba(59,54,56,.08)}
+.illustration-slot svg path{stroke:#4a4245}
+.board-art.b1{background:linear-gradient(160deg,#f4e3df,#faf1ec)}
+.board-art.b2{background-image:var(--halftone-black),linear-gradient(160deg,#fffdf8,#faf1ec);background-size:20px 20px,100% 100%}
+.board-art.b3{background:linear-gradient(160deg,#faf2dc,#faf1ec)}
+.cutout{box-shadow:0 16px 36px rgba(59,54,56,.12)}
+.styling-empty,.blog-empty{
+  background-image:var(--halftone-pink),linear-gradient(150deg,#fffdf8,#faf1ec 65%,#faf2dc);
+  background-size:22px 22px,100% 100%}
+.empty-collage img{filter:drop-shadow(0 18px 22px rgba(156,82,102,.22))}
+.empty-cutout{filter:drop-shadow(0 14px 18px rgba(156,82,102,.22))}
+.community{
+  background-image:var(--halftone-pink),linear-gradient(140deg,#fffdf8 0%,#f8ece8 55%,#faf2dc 115%);
+  background-size:24px 24px,100% 100%}
+.signup-result .code-box,.popup .code-box{background:linear-gradient(140deg,#faf2dc,#f4e3df)}
+.reach-row.email-row,.clear-filters{background:linear-gradient(120deg,#faf2dc,#f8ece8)}
+.empty{
+  background-image:var(--halftone-pink),linear-gradient(150deg,#fffdf8,#faf1ec);
+  background-size:22px 22px,100% 100%}
+.popup{
+  box-shadow:0 40px 100px rgba(156,82,102,.30);
+  background-image:var(--halftone-pink),linear-gradient(160deg,#fffdf8,#f8ece8 70%,#faf2dc 125%);
+  background-size:24px 24px,100% 100%}
+.drawer{box-shadow:-30px 0 80px rgba(156,82,102,.20);background:linear-gradient(180deg,#fffdf8,#faf1ec)}
+.drawer-head{background:linear-gradient(120deg,#f8ece8,#faf2dc)}
+.toast{background:linear-gradient(120deg,#faf2dc,#f4e3df);color:var(--ink)}
+footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf1ec);background-size:28px 28px,100% 100%}
+.card-art{background:linear-gradient(160deg,#f4e3df,#faf1ec)}
+
+/* pale butter highlights and attention points */
+.hero .statement .hl{background:linear-gradient(transparent 70%,rgba(242,227,179,.9) 70%,rgba(242,227,179,.9) 96%,transparent 96%)}
+.hero-sub b,.community p b{background:linear-gradient(transparent 62%,rgba(242,227,179,.85) 62%)}
+.community .handle{background:rgba(242,227,179,.7)}
+.search-go,.email-signup button,.result-count,.kicker,.sticker,
+.inspo-tag,.post .post-tag,.popup .pop-sticker,.step:nth-child(3) .num{
+  color:var(--ink)}
+.search-go{box-shadow:0 6px 16px rgba(196,164,92,.22)}
+.email-signup button{box-shadow:0 12px 28px rgba(196,164,92,.22)}
+.result-count{box-shadow:0 6px 18px rgba(196,164,92,.20)}
+.step:nth-child(3) .num{box-shadow:0 12px 26px rgba(196,164,92,.24)}
+.price-tag{
+  background:rgba(246,232,190,.94);color:var(--ink);
+  box-shadow:0 10px 26px rgba(59,54,56,.15)}
+.one-tag{
+  background:rgba(255,253,248,.88);color:var(--pink-deep);
+  box-shadow:0 8px 20px rgba(59,54,56,.11)}
+.badge{background:#faf1ec;color:var(--muted)}
+.badge.style{background:var(--pink-soft);color:var(--pink-deep)}
+.badge.fb{background:var(--daff-soft);color:#7d6428}
+.buy-link{background:#faf1ec;color:var(--pink-deep);box-shadow:inset 0 0 0 1px rgba(183,110,121,.18)}
+.buy-link.depop{background:#faf1ec;color:var(--pink-deep)}
+.buy-link.posh{background:#faf2dc;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(196,164,92,.24)}
+.buy-link:hover{background:var(--grad-daff);color:var(--ink)}
+
+/* soft charcoal where near-black gradients and overlays sat */
+.step:nth-child(2) .num,.pill,.pay-link.posh{
+  background:linear-gradient(140deg,#4a4245,#373134);color:var(--daff)}
+.step:nth-child(2) .num{box-shadow:0 12px 26px rgba(59,54,56,.24)}
+.pay-link.posh{box-shadow:0 12px 28px rgba(59,54,56,.24)}
+.pay-link:hover{color:var(--ink)}
+.popup-overlay{background:rgba(59,54,56,.44)}
+.overlay{background:rgba(59,54,56,.44)}
+.car-dots span{background:rgba(59,54,56,.16)}
+.car-dots span.on{background:var(--pink)}
+.foot nav a:hover{text-decoration-color:rgba(183,110,121,.5)}
+.filters-col{scrollbar-color:rgba(183,110,121,.55) transparent}
+.filters-col::-webkit-scrollbar-thumb{background:rgba(183,110,121,.5)}
+.filters.open::-webkit-scrollbar-thumb{background:rgba(183,110,121,.5)}
+
+@media(max-width:760px){
+  .card{box-shadow:0 12px 30px rgba(156,82,102,.11)}
+  .card:hover{box-shadow:0 12px 30px rgba(156,82,102,.11)}
+  .filters.open{
+    background-image:var(--halftone-pink),linear-gradient(160deg,#fffdf8,#faf1ec);
+    background-size:24px 24px,100% 100%}
+  .drawer{box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -1251,7 +1429,7 @@ legend{letter-spacing:.1em;font-size:.78rem;color:var(--pink-deep)}
       <figure class="about-art">
         <div class="illustration-slot">
           <div class="slot-in">
-            <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 10c22 0 34 20 30 42-3 16-12 22-12 36 0 24-8 42-18 42S42 112 42 88c0-14-9-20-12-36C26 30 38 10 60 10z" fill="#ffef8a" stroke="#111111" stroke-width="4"/><circle cx="48" cy="42" r="3.5" fill="#111111"/><circle cx="72" cy="42" r="3.5" fill="#111111"/><path d="M50 56q10 8 20 0" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="76" r="3" fill="#ff2e88"/><circle cx="78" cy="84" r="3" fill="#ff2e88"/><circle cx="58" cy="102" r="3" fill="#ff2e88"/><path d="M34 24q-8-12 4-18M86 24q8-12-4-18" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 10c22 0 34 20 30 42-3 16-12 22-12 36 0 24-8 42-18 42S42 112 42 88c0-14-9-20-12-36C26 30 38 10 60 10z" fill="#f2e3b3" stroke="#3b3638" stroke-width="4"/><circle cx="48" cy="42" r="3.5" fill="#3b3638"/><circle cx="72" cy="42" r="3.5" fill="#3b3638"/><path d="M50 56q10 8 20 0" fill="none" stroke="#3b3638" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="76" r="3" fill="#b76e79"/><circle cx="78" cy="84" r="3" fill="#b76e79"/><circle cx="58" cy="102" r="3" fill="#b76e79"/><path d="M34 24q-8-12 4-18M86 24q8-12-4-18" fill="none" stroke="#3b3638" stroke-width="4" stroke-linecap="round"/></svg>
             <span class="hand">my illustration of me<br>goes here</span>
             <small>dropping soon ✎</small>
           </div>
