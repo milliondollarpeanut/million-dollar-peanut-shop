@@ -476,39 +476,18 @@ legend{font-weight:700;padding:0 6px}
   .controls{grid-template-columns:1fr 132px}
 }
 
-/* ---------- statement hero + favorites carousel ---------- */
+/* ---------- statement hero ---------- */
 [hidden]{display:none!important}
-.hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:center;padding:42px 0 26px}
+.hero{display:block;text-align:center;max-width:920px;margin:0 auto;padding:50px 0 34px}
 .hero .statement{
   font-family:"Shrikhand",system-ui,sans-serif;font-weight:400;
-  font-size:clamp(2.7rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:.01em;
-  color:var(--ink);margin:.38em 0 .62em;text-wrap:balance;
+  font-size:clamp(2.9rem,6.4vw,5.2rem);line-height:1.08;letter-spacing:.01em;
+  color:var(--ink);margin:.38em auto .62em;text-wrap:balance;
   /* tall letters: stretched vertically, keeping Shrikhand's own slant */
-  transform:scaleY(1.38);transform-origin:left center}
-.hero-sub{font-size:1.08rem;line-height:1.6;color:var(--muted);max-width:36rem;margin:0 0 24px}
+  transform:scaleY(1.38);transform-origin:center}
+.hero-sub{font-size:1.08rem;line-height:1.6;color:var(--muted);max-width:42rem;margin:0 auto 26px}
 .hero-sub b{color:var(--ink)}
-.fav-wrap{min-width:0;width:100%}
-.fav-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.fav-caption{font-family:"Caveat","Segoe Script",cursive;font-weight:700;font-size:1.75rem;line-height:1;color:var(--peanut-deep);transform:rotate(-2deg)}
-.car-btns{display:flex;gap:8px}
-.car-btns button{width:46px;height:46px;border-radius:50%;background:var(--panel);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow-sm);font-weight:800;font-size:1.05rem;padding:0}
-.car-btns button:active{transform:translate(2px,2px);box-shadow:none}
-.carousel{overflow:hidden;width:100%}
-.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.car-track::-webkit-scrollbar{display:none}
-.car-slide{flex:0 0 88%;scroll-snap-align:start;background:var(--panel);border:2.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
-.car-main{display:block;width:100%;background:none;border:none;padding:0;text-align:left;cursor:pointer}
-.car-art{height:250px;display:grid;place-items:center;border-bottom:2.5px solid var(--line)}
-.car-art svg{height:82%;width:auto}
-.car-name{display:block;padding:14px 18px 2px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:1.12rem;line-height:1.25;color:var(--ink)}
-.car-meta{display:block;padding:0 18px 8px;color:var(--muted);font-size:.88rem}
-.car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 18px 16px;margin-top:auto}
-.car-price{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:1.35rem}
-.car-add{background:var(--pink);color:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:800;min-height:46px}
-.car-add[disabled]{background:var(--muted);cursor:default}
-.car-dots{display:flex;gap:7px;justify-content:center;margin-top:2px}
-.car-dots span{width:9px;height:9px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}
-.car-dots span.on{background:var(--pink)}
+.hero .hero-ctas{justify-content:center}
 
 /* ---------- category tiles ---------- */
 #categories{padding:14px 0 30px}
@@ -554,12 +533,9 @@ legend{font-weight:700;padding:0 6px}
 .shop-main .controls input[type="search"]{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:10px 16px;min-height:48px;font-size:16px;width:100%;min-width:0}
 
 @media(max-width:760px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0 14px}
+  .hero{padding:30px 0 18px}
   .hero .statement{font-size:clamp(2.35rem,11vw,3rem)}
   .hero-sub{font-size:1rem;margin-bottom:18px}
-  .fav-caption{font-size:1.55rem}
-  .car-slide{flex-basis:84%}
-  .car-art{height:215px}
   .cat-tiles{grid-template-columns:minmax(0,1fr);gap:16px}
   .cat-tile{min-height:158px;padding:20px 18px;border-radius:24px;gap:10px}
   .tile-art svg{height:96px}
@@ -573,7 +549,6 @@ legend{font-weight:700;padding:0 6px}
 }
 @media(max-width:380px){
   .tile-art svg.small{display:none}
-  .car-name{font-size:1.02rem}
 }
 
 /* ---------- closet note + about Peanut ---------- */
@@ -695,19 +670,6 @@ legend{font-weight:700;padding:0 6px}
         <button class="btn btn-primary" type="button" data-open-category="women">Shop women's</button>
         <button class="btn btn-ghost" type="button" data-open-category="unisex">Shop unisex</button>
       </div>
-    </div>
-    <div class="fav-wrap">
-      <div class="fav-head">
-        <span class="fav-caption">this week's favorites</span>
-        <div class="car-btns">
-          <button id="carPrev" type="button" aria-label="Previous favorite">←</button>
-          <button id="carNext" type="button" aria-label="Next favorite">→</button>
-        </div>
-      </div>
-      <div class="carousel">
-        <div class="car-track" id="carTrack" aria-label="This week's favorite pieces"></div>
-      </div>
-      <div class="car-dots" id="carDots" aria-hidden="true"></div>
     </div>
   </header>
 
@@ -1181,8 +1143,6 @@ PRODUCTS.forEach(function(p){
   var a = ATTRS[p.id] || {};
   p.colour = a.colour || ""; p.aesthetic = a.aesthetic || []; p.details = a.details || [];
 });
-/* the pieces getting the most love right now: likes, offers and inquiries */
-var FAVORITES = ["la-senza-cami","sequin-dress","balloon-jeans","leather-jacket","cutout-dress"];
 function prettyTag(t){
   if(t === "y2k") return "Y2K";
   var x = t.replace(/-/g, " ");
@@ -1512,7 +1472,7 @@ function copyText(text, doneMsg){
 
 /* ticker — slow on purpose */
 (function(){
-  var items = ["Clothes with a past life, priced like a peanut","Join the P-nut club — 15% off your next purchase","This week's favorites are up top","Prices firm","Tracked shipping CA$15–20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
+  var items = ["Clothes with a past life, priced like a peanut","Join the P-nut club — 15% off your next purchase","Prices firm","Tracked shipping CA$15–20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
   var half = items.map(function(s){ return "<span>✦ "+s+"</span>"; }).join("");
   document.getElementById("ticker").innerHTML = half + half + half + half;
 })();
@@ -1735,72 +1695,6 @@ filtersToggle.addEventListener("click", function(){
   filtersToggle.textContent = open ? "Hide filters & sort ▴" : "Filters & sort ▾";
 });
 
-/* ---------- this week's favorites carousel ---------- */
-var carTrack = document.getElementById("carTrack");
-function renderCarousel(){
-  carTrack.innerHTML = FAVORITES.map(function(id){
-    var p = byId(id);
-    var btn = inBag(p.id)
-      ? '<button class="car-add" type="button" disabled>In your bag ✓</button>'
-      : '<button class="car-add" type="button" data-add-fav="'+p.id+'">Add to bag</button>';
-    return '<article class="car-slide">'
-      + '<button class="car-main" type="button" data-fav="'+p.id+'" aria-label="Shop '+p.name+'">'
-      + '<span class="car-art" style="background:'+p.bg+'">'+ART[p.kind](p)+'</span>'
-      + '<span class="car-name">'+p.name+'</span>'
-      + '<span class="car-meta">'+p.meta+' · tap to shop</span>'
-      + '</button>'
-      + '<div class="car-foot"><span class="car-price" data-cad="'+p.price+'">'+money(p.price)+'</span>'+btn+'</div>'
-      + '</article>';
-  }).join("");
-  document.getElementById("carDots").innerHTML =
-    FAVORITES.map(function(_, i){ return '<span'+(i===0?' class="on"':'')+'></span>'; }).join("");
-}
-function carStep(){
-  var slide = carTrack.querySelector(".car-slide");
-  return slide ? slide.offsetWidth + 16 : carTrack.clientWidth;
-}
-function carGo(dir){
-  var max = carTrack.scrollWidth - carTrack.clientWidth;
-  var next = carTrack.scrollLeft + dir * carStep();
-  if(next > max + 4) next = 0;
-  if(next < -4) next = max;
-  carTrack.scrollTo({left: next, behavior:"smooth"});
-}
-document.getElementById("carNext").addEventListener("click", function(){ carGo(1); });
-document.getElementById("carPrev").addEventListener("click", function(){ carGo(-1); });
-carTrack.addEventListener("scroll", function(){
-  var i = Math.round(carTrack.scrollLeft / carStep());
-  var dots = document.getElementById("carDots").children;
-  for(var d=0; d<dots.length; d++) dots[d].className = d === i ? "on" : "";
-}, {passive:true});
-carTrack.addEventListener("click", function(e){
-  var add = e.target.closest("[data-add-fav]");
-  if(add){
-    var p = byId(add.getAttribute("data-add-fav"));
-    if(p && !inBag(p.id)){
-      bag.push(p.id);
-      renderCarousel(); renderCurrency(); renderGrid(); renderBag();
-      toast(p.name.split("—")[0].trim() + " is in your bag");
-    }
-    return;
-  }
-  var main = e.target.closest("[data-fav]");
-  if(main){
-    var prod = byId(main.getAttribute("data-fav"));
-    if(prod) openCategory(prod.audience[0], prod.category);
-  }
-});
-var carPaused = false;
-carTrack.addEventListener("pointerenter", function(){ carPaused = true; });
-carTrack.addEventListener("pointerleave", function(){ carPaused = false; });
-carTrack.addEventListener("focusin", function(){ carPaused = true; });
-carTrack.addEventListener("focusout", function(){ carPaused = false; });
-if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  setInterval(function(){
-    if(!carPaused && !document.hidden && !document.getElementById("homeView").hidden) carGo(1);
-  }, 4500);
-}
-renderCarousel();
 syncPriceSliders();
 renderFilterOptions();
 
