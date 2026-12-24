@@ -1560,6 +1560,87 @@ footer{
 @media(max-width:760px){
   .masthead.search-open .search-toggle{background:var(--pink-deep)}
 }
+
+
+/* ---------- product photography polish ----------
+   Keeps the existing catalogue, card dimensions and interactions.
+   Gives each item a calm studio-style backdrop and a little image
+   movement on hover, without cropping the photos differently. */
+.card {
+  background: #fffdf9;
+  border: 1px solid rgba(92, 70, 65, .10);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(77, 55, 48, .075);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(77, 55, 48, .12);
+}
+.card-art {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.94) 0%, rgba(255,255,255,0) 66%),
+    linear-gradient(145deg, #f5eee8 0%, #eee5dc 100%);
+  border-bottom: 1px solid rgba(92, 70, 65, .08);
+}
+.card-art img {
+  object-fit: cover;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .35s ease;
+  filter: saturate(.94) contrast(1.015);
+}
+.card:hover .card-art img {
+  transform: scale(1.035);
+  filter: saturate(1) contrast(1.02);
+}
+.card-art::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 10px;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.card .price-tag {
+  background: rgba(255, 250, 243, .94);
+  color: #8d5962;
+  box-shadow: 0 5px 16px rgba(67, 48, 43, .10);
+  letter-spacing: .015em;
+}
+.card .one-tag {
+  background: rgba(255, 250, 243, .91);
+  color: #8d5962;
+  box-shadow: 0 5px 16px rgba(67, 48, 43, .08);
+}
+.card-body h3 {
+  color: #332a29;
+  letter-spacing: -.015em;
+}
+.card .meta {
+  color: #897b75;
+}
+.card .badge {
+  background: #f5eee8;
+  color: #75645e;
+}
+.card .badge.style {
+  background: #f4e3e3;
+  color: #985f68;
+}
+.card .badge.fb {
+  background: #f5edcf;
+  color: #796638;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-art img {
+    transition: none !important;
+  }
+  .card:hover, .card:hover .card-art img {
+    transform: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
