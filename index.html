@@ -214,27 +214,36 @@ a.cutout:hover{outline:3px solid var(--pink);outline-offset:2px}
 .community{
   margin-top:26px;background:var(--band);color:var(--band-ink);
   border:2.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
-  padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;
+  padding:30px;
 }
-.community h3{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--lime);margin:12px 0 10px}
-.community p{color:#c4b8dd;margin:0 0 14px}
+.community h3{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--lime);margin:0 0 10px}
+.community p{color:#c4b8dd;margin:0 0 14px;max-width:48rem}
 .community p b{color:#fff}
-.community ul{margin:0 0 18px;padding-left:20px;color:#c4b8dd}
+.community ul{margin:0 0 20px;padding-left:20px;color:#c4b8dd;max-width:48rem}
 .community li{margin:7px 0}
 .community li b{color:#fff}
-.community .hero-ctas{margin-top:6px}
-.lookbook{background:var(--panel);color:var(--ink);border:2.5px solid var(--line);border-radius:20px;padding:20px;transform:rotate(.6deg)}
-.lookbook h4{font-family:"Baloo 2",system-ui,sans-serif;font-size:1.25rem;margin:0 0 4px}
-.lookbook .hand{font-size:1.2rem;color:var(--pink)}
-.lookbook label{display:block;font-weight:700;font-size:.88rem;margin:14px 0 6px}
-.lookbook input,.lookbook select,.lookbook textarea{
-  width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);
-  border-radius:14px;padding:11px 14px;font-size:16px;min-height:48px}
-.lookbook textarea{min-height:84px;resize:vertical}
-.lookbook .btn{width:100%;margin-top:16px}
-.lookbook-output{margin-top:14px}
-.lookbook-output textarea{min-height:110px}
-.lookbook-note{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.community .handle{color:var(--lime)}
+.follow-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.email-signup{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;max-width:640px}
+.email-signup[hidden]{display:none}
+.email-signup input[type="email"]{
+  flex:1 1 260px;min-width:0;background:var(--panel);color:var(--ink);
+  border:2px solid var(--line);border-radius:999px;padding:12px 18px;
+  font-size:16px;min-height:52px}
+.email-signup input[type="email"]::placeholder{color:var(--muted)}
+.email-signup button{
+  flex:0 1 auto;background:var(--lime);color:#191423;border:2px solid var(--line);
+  border-radius:999px;padding:12px 22px;font-weight:800;min-height:52px;box-shadow:var(--shadow-sm)}
+.email-signup button:active{transform:translate(2px,2px);box-shadow:none}
+.signup-result{margin-top:20px;max-width:640px}
+.signup-result .code-box{
+  border:2.5px dashed var(--lime);border-radius:16px;padding:16px;
+  background:var(--pink-soft);color:var(--ink);text-align:center}
+.signup-result .code{
+  font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;
+  font-size:1.9rem;letter-spacing:.08em;display:block}
+.signup-result p{margin:12px 0 0;font-size:.92rem}
+.signup-result .copy-code-btn{margin-top:14px}
 
 /* ---------- 15% off popup ---------- */
 .popup-overlay{
@@ -452,9 +461,13 @@ legend{font-weight:700;padding:0 6px}
   .buy-label{font-size:.66rem}
   .buy-link{font-size:.84rem;padding:8px 4px}
   .add-btn{min-height:46px;padding:10px 6px;font-size:.92rem}
-  .boards,.posts,.steps,.split,.community{grid-template-columns:1fr;gap:16px}
+  .boards,.posts,.steps,.split{grid-template-columns:1fr;gap:16px}
   .community{padding:22px 18px;border-radius:22px}
-  .lookbook{transform:none;padding:18px}
+  .follow-ctas{display:grid;grid-template-columns:1fr;gap:10px}
+  .follow-ctas .btn{min-height:50px}
+  .email-signup{flex-direction:column}
+  .email-signup input[type="email"],.email-signup button{flex:none;width:100%}
+  .signup-result .copy-code-btn{width:100%}
   .popup{padding:54px 20px 20px}
   .board-art{aspect-ratio:4/3.6}
   .step,.panel,.post{padding:19px 18px;border-radius:18px}
@@ -769,38 +782,32 @@ legend{font-weight:700;padding:0 6px}
     <div class="styling-empty" aria-hidden="true"></div>
 
     <div class="community" id="community">
-      <div>
-        <span class="kicker">the P-nut club ✦ community + loyalty</span>
-        <h3>Join the P-nut club. Post your own lookbook.</h3>
-        <p>This closet clean-out works better with witnesses. <b>Style a piece from my closet your way</b>, post your lookbook idea, and I'll feature my favourite fits right here in the styling guide for everyone to steal (respectfully).</p>
-        <ul>
-          <li><b>Post your look:</b> build it with the form, then send it over to me in a Depop or Poshmark message.</li>
-          <li><b>Get featured:</b> favourite community looks join the styling guide, with your handle on them.</li>
-          <li><b>First dibs energy:</b> follow my shops so new closet drops hit your feed before someone else grabs it.</li>
-          <li><b>Want a little treat?</b> Join the P-nut club and I'll send you 15% off your next purchase.</li>
-        </ul>
-        <div class="hero-ctas">
-          <button class="btn btn-primary" type="button" id="openPopupBtn">Get 15% off my next purchase</button>
-          <a class="btn btn-ghost" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Follow on Depop ↗</a>
-        </div>
+      <h3>Join the P-nut club babe, post your own look.</h3>
+      <p>Dripped out baddies unite, and show us how you would style a piece from my closet. I'll feature your look right here in the styling guide for everyone to steal (respectfully).</p>
+      <ul>
+        <li><b>Post your look:</b> on Instagram and tag me <a class="handle" href="https://www.instagram.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">@milliondollarpeanut</a></li>
+        <li><b>Get featured:</b> I'll put you in the hall of fame with all the other babes. Public or anonymous, I'll tag you or I won't. It's however you want it.</li>
+        <li><b>Want a little treat?</b> Join the P-nut club and I'll send you 15% off your next purchase.</li>
+      </ul>
+      <div class="follow-ctas">
+        <a class="btn btn-primary" href="https://www.instagram.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Follow on Insta ↗</a>
+        <a class="btn btn-ghost" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Follow on Depop ↗</a>
+        <a class="btn btn-ghost" href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">Follow on Poshmark ↗</a>
       </div>
-      <form class="lookbook" id="lookbookForm">
-        <span class="hand">your turn, stylist</span>
-        <h4>Build your lookbook post</h4>
-        <label for="lbHandle">Your name or handle</label>
-        <input id="lbHandle" type="text" placeholder="@yourhandle" autocomplete="off">
-        <label for="lbItem">Shop piece you're styling</label>
-        <select id="lbItem"></select>
-        <label for="lbIdea">Your outfit idea</label>
-        <textarea id="lbIdea" placeholder="I'd wear it with… (the rest of the fit, the vibe, where you're wearing it)"></textarea>
-        <button class="btn btn-primary" type="submit">Build my lookbook post</button>
-        <div class="lookbook-output" id="lookbookOutput" hidden>
-          <label for="lbPost">Your post. Copy it and send it in a Depop or Poshmark message</label>
-          <textarea id="lbPost" readonly></textarea>
-          <button class="btn btn-ghost" type="button" id="copyLookbook">Copy my post</button>
-          <p class="lookbook-note">Send it to <a href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">@milliondollarpeanut on Depop</a> or <a href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">@mdpeanut on Poshmark</a>. Featured looks get added to the styling guide.</p>
-        </div>
+      <form class="email-signup" id="clubSignupForm" action="https://github.us19.list-manage.com/subscribe/post?u=83481a9f1612aeaf73f4d2700&amp;id=8841a336d9&amp;f_id=00253ce3f0" method="post" target="_blank" rel="noopener">
+        <input type="email" id="clubEmail" name="EMAIL" placeholder="your@email.com" aria-label="Email address for the P-nut club" autocomplete="email" required>
+        <!-- Mailchimp honeypot: real people leave this empty -->
+        <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_83481a9f1612aeaf73f4d2700_8841a336d9" tabindex="-1" value=""></div>
+        <button type="submit">Send me my treat</button>
       </form>
+      <div class="signup-result" id="clubSignupResult" hidden>
+        <div class="code-box">
+          <span class="code">PEANUT15</span>
+          <span>welcome to the P-nut club, keep it somewhere safe</span>
+        </div>
+        <button class="btn btn-ghost copy-code-btn" type="button" id="copyClubCode">Copy my code</button>
+        <p>You're in! Mailchimp opens in a new tab to finish your signup, so peek at your inbox if it asks you to confirm. Since the actual buying is happening on Depop and Poshmark, message me the code privately before you buy and I'll sort it out.</p>
+      </div>
     </div>
   </section>
 
@@ -1469,30 +1476,17 @@ document.getElementById("checkoutBtn").addEventListener("click", function(){
   copyText(msg, "Order message copied. Paste it to her on Depop, Poshmark or Marketplace");
 });
 
-/* ---------- community lookbook builder ---------- */
-(function(){
-  var sel = document.getElementById("lbItem");
-  sel.innerHTML = PRODUCTS.filter(function(p){ return !p.sold; }).map(function(p){
-    return '<option value="'+p.id+'">'+p.name+' (CA$'+p.price+')</option>';
-  }).join("");
-  document.getElementById("lookbookForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var handle = document.getElementById("lbHandle").value.trim() || "@yourhandle";
-    var item = byId(sel.value);
-    var idea = document.getElementById("lbIdea").value.trim();
-    if(!idea){ toast("Tell us the outfit idea first, stylist"); document.getElementById("lbIdea").focus(); return; }
-    var post = "P-nut club lookbook post from " + handle + "\n"
-      + "Styling: " + item.name + " (CA$" + item.price + ")\n"
-      + "The fit: " + idea + "\n"
-      + "Feature my look in the Million Dollar Peanut styling guide?";
-    document.getElementById("lbPost").value = post;
-    document.getElementById("lookbookOutput").hidden = false;
-    document.getElementById("copyLookbook").focus();
-  });
-  document.getElementById("copyLookbook").addEventListener("click", function(){
-    copyText(document.getElementById("lbPost").value, "Lookbook post copied. Send it on Depop or Poshmark");
-  });
-})();
+/* ---------- P-nut club email signup ----------
+   Same Mailchimp list as the popup: the form posts in a new tab
+   while this tab reveals the code. */
+document.getElementById("clubSignupForm").addEventListener("submit", function(){
+  this.hidden = true;
+  document.getElementById("clubSignupResult").hidden = false;
+  document.getElementById("copyClubCode").focus();
+});
+document.getElementById("copyClubCode").addEventListener("click", function(){
+  copyText("PEANUT15", "Code PEANUT15 copied. Message it to me before you buy");
+});
 
 /* ---------- 15% off popup, ~45 seconds in ----------
    Not right in your face the second you land. Signup posts to
@@ -1512,7 +1506,6 @@ function closePopup(){
   popupOverlay.hidden = true;
   if(!drawer.classList.contains("open")) document.body.style.overflow = "";
 }
-document.getElementById("openPopupBtn").addEventListener("click", openPopup);
 document.getElementById("closePopup").addEventListener("click", closePopup);
 document.getElementById("noThanks").addEventListener("click", closePopup);
 popupOverlay.addEventListener("click", function(e){ if(e.target === popupOverlay) closePopup(); });
