@@ -1514,18 +1514,34 @@ document.getElementById("copyClubCode").addEventListener("click", function(){
 /* ---------- 15% off popup, ~45 seconds in ----------
    Not right in your face the second you land. Signup posts to
    Mailchimp in a new tab; the PEANUT15 code is revealed here and
-   sorted out personally in a Depop/Poshmark message. */
+   sorted out personally in a Depop/Poshmark message.
+   Shown once per browser: the flag is kept in localStorage so a
+   refresh (or a later visit) does not bring it back. It is marked
+   seen the moment it opens, so refreshing with it still open
+   counts too. If storage is unavailable, it falls back to
+   sessionStorage, then to memory for this page load only. */
 var popupOverlay = document.getElementById("popupOverlay");
-var popupSeen = false;
-function openPopup(){
+var POPUP_SEEN_KEY = "mdp-peanut15-popup-seen";
+function popupAlreadySeen(){
+  try{ if(window.localStorage.getItem(POPUP_SEEN_KEY) === "1") return true; }catch(e){}
+  try{ if(window.sessionStorage.getItem(POPUP_SEEN_KEY) === "1") return true; }catch(e){}
+  return false;
+}
+function markPopupSeen(){
   popupSeen = true;
+  try{ window.localStorage.setItem(POPUP_SEEN_KEY, "1"); return; }catch(e){}
+  try{ window.sessionStorage.setItem(POPUP_SEEN_KEY, "1"); }catch(e){}
+}
+var popupSeen = popupAlreadySeen();
+function openPopup(){
+  markPopupSeen();
   popupOverlay.hidden = false;
   document.body.style.overflow = "hidden";
   document.getElementById("closePopup").focus();
 }
 function closePopup(){
   if(popupOverlay.hidden) return;
-  popupSeen = true;
+  markPopupSeen();
   popupOverlay.hidden = true;
   if(!drawer.classList.contains("open")) document.body.style.overflow = "";
 }
@@ -1543,7 +1559,8 @@ document.getElementById("copyCode").addEventListener("click", function(){
   copyText("PEANUT15", "Code PEANUT15 copied. Message it to me before you buy");
 });
 function showPopupWhenReady(){
-  if(popupSeen) return;
+  /* re-check storage in case another tab already showed it */
+  if(popupSeen || popupAlreadySeen()){ popupSeen = true; return; }
   /* if the bag drawer is open, wait a bit instead of jumping over it */
   if(drawer.classList.contains("open")){ setTimeout(showPopupWhenReady, 5000); return; }
   openPopup();
