@@ -337,6 +337,29 @@ footer{border-top:2px solid var(--line);padding:28px 0 calc(28px + max(env(safe-
 .foot .hand{color:var(--ink);font-size:1.6rem}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 .foot nav a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.reach{
+  background:var(--panel);border:2.5px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow);padding:26px 30px 28px;margin-bottom:26px}
+.reach h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:18px}
+.reach-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reach-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border:2px solid var(--line);border-radius:16px;padding:8px 8px 8px 18px;min-height:62px}
+.reach-row .where{font-weight:800;color:var(--ink)}
+.reach-row .at{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.reach-row a.reach-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  background:var(--pink);color:#fff;border:2px solid var(--line);border-radius:999px;
+  padding:8px 18px;font-weight:800;text-decoration:none;white-space:nowrap}
+.reach-row a.reach-link:active{transform:translate(2px,2px)}
+.reach-row.email-row{border-style:dashed;background:var(--bg)}
+.reach-row .email-soon{
+  display:inline-flex;align-items:center;min-height:44px;color:var(--muted);
+  font-family:"Caveat","Segoe Script",cursive;font-weight:700;font-size:1.3rem;padding-right:10px}
+@media(max-width:760px){
+  .reach{padding:22px 18px;border-radius:24px}
+  .reach-grid{grid-template-columns:1fr}
+}
 
 /* ---------- bag drawer ---------- */
 .overlay{position:fixed;inset:0;background:rgba(20,12,35,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -973,6 +996,32 @@ legend{font-weight:700;padding:0 6px}
 </main>
 
 <footer>
+  <div class="wrap">
+    <div class="reach" id="contact">
+      <h2>You can reach Peanut at:</h2>
+      <div class="reach-grid">
+        <div class="reach-row">
+          <div><span class="where">Insta</span><br><span class="at">@milliondollarpeanut</span></div>
+          <a class="reach-link" href="https://www.instagram.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Message me ↗</a>
+        </div>
+        <!-- Peanut: swap the email-soon line below for your shop email, like:
+             <a class="reach-link" href="mailto:you@example.com">you@example.com</a>
+             and put the same address in the .at span above it. -->
+        <div class="reach-row email-row">
+          <div><span class="where">Email</span><br><span class="at">for questions, offers, anything</span></div>
+          <span class="email-soon">coming soon, DM me for now</span>
+        </div>
+        <div class="reach-row">
+          <div><span class="where">Depop</span><br><span class="at">@milliondollarpeanut</span></div>
+          <a class="reach-link" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Open Depop ↗</a>
+        </div>
+        <div class="reach-row">
+          <div><span class="where">Poshmark</span><br><span class="at">@mdpeanut</span></div>
+          <a class="reach-link" href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">Open Poshmark ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="wrap foot">
     <div>
       <div class="hand">million dollar peanut</div>
