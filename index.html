@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Million Dollar Peanut — Y2K &amp; Vintage Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9e4f5; --panel:#ffffff; --ink:#191423; --muted:#5c5470;
+  --pink:#ff4f9a; --pink-soft:#ffd7e8; --lime:#c6f24e; --peanut:#e8a34c;
+  --peanut-deep:#b96f1e; --violet:#6c4bd8; --line:#191423;
+  --shadow:6px 6px 0 var(--ink); --shadow-sm:4px 4px 0 var(--ink);
+  --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#171221; --panel:#241a38; --ink:#f6f0ff; --muted:#c4b8dd;
+    --pink:#ff6fae; --pink-soft:#4a2340; --lime:#c6f24e; --peanut:#f0b05e;
+    --peanut-deep:#f0b05e; --violet:#a78bfa; --line:#f6f0ff;
+    --shadow:6px 6px 0 rgba(0,0,0,.55); --shadow-sm:4px 4px 0 rgba(0,0,0,.55);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font-family:"Work Sans",system-ui,sans-serif;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background-image:radial-gradient(var(--pink-soft) 1.6px,transparent 1.7px);
+  background-size:26px 26px;
+}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+a,button{touch-action:manipulation}
+a{color:var(--violet);font-weight:600}
+section[id],main[id]{scroll-margin-top:78px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--lime);overflow:hidden;padding:8px 0;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+@media (prefers-color-scheme:dark){.ticker{background:#000}}
+.ticker-track{display:inline-block;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker span{margin:0 18px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1120px;margin:0 auto}
+.logo{font-family:"Baloo 2";font-weight:800;font-size:1.15rem;line-height:1;text-decoration:none;color:var(--ink)}
+.logo em{color:var(--pink);font-style:normal}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:.92rem}
+.nav-links a:hover{background:var(--pink-soft)}
+.bag-btn{background:var(--pink);color:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:var(--shadow-sm)}
+.bag-btn:active{transform:translate(2px,2px);box-shadow:none}
+.bag-btn{white-space:nowrap;flex:none}
+.logo{white-space:nowrap}
+@media(max-width:640px){
+  .nav-in{gap:8px;padding:10px 12px}
+  .nav-links a{padding:10px 6px;font-size:.85rem;white-space:nowrap}
+  .nav-links a:nth-child(2){display:none}
+  .logo{font-size:.92rem}
+  .bag-btn{padding:8px 12px}
+}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:44px 0 30px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}}
+.kicker{display:inline-block;background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.82rem;transform:rotate(-2deg);box-shadow:var(--shadow-sm)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;margin:16px 0 12px}
+.hero h1 .pink{color:var(--pink)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero p.lede{font-size:1.12rem;color:var(--muted);max-width:34rem;margin:0 0 22px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;box-shadow:var(--shadow-sm);min-height:44px}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn-primary{background:var(--pink);color:#fff}
+.btn-ghost{background:var(--panel);color:var(--ink)}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.stat b{font-family:"Baloo 2";font-size:1.5rem;display:block;line-height:1}
+.stat span{font-size:.82rem;color:var(--muted)}
+.hero-art{position:relative;text-align:center;padding-bottom:18px}
+.peanut-card{background:var(--panel);border:2.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:22px;transform:rotate(2deg)}
+.peanut-card svg{width:min(260px,70vw);height:auto}
+.hand{font-family:"Caveat",cursive;font-size:1.45rem;font-weight:700}
+.sticker{position:absolute;background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.82rem;box-shadow:var(--shadow-sm)}
+.sticker.s1{top:6px;left:6px;transform:rotate(-8deg);z-index:2}
+.sticker.s2{bottom:-14px;right:10px;background:var(--pink);color:#fff;transform:rotate(6deg);z-index:2}
+
+/* sections */
+section{padding:34px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800}
+.sec-note{color:var(--muted);max-width:42rem;margin:0 0 20px}
+
+/* shop controls */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
+@media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--lime);color:#191423}}
+.controls select,.controls input[type="search"]{
+  background:var(--panel);border:2px solid var(--line);border-radius:999px;
+  padding:9px 16px;min-height:44px;font-weight:500;font-size:16px}
+.controls input[type="search"]{flex:1 1 160px;min-width:0}
+.result-count{color:var(--muted);font-size:.9rem;margin-left:auto}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{background:var(--panel);border:2.5px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.card-art{position:relative;aspect-ratio:4/3.4;display:grid;place-items:center;border-bottom:2.5px solid var(--line)}
+.card-art svg{width:62%;height:82%}
+.price-tag{position:absolute;top:12px;right:12px;background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-family:"Baloo 2";font-weight:800;transform:rotate(4deg)}
+.one-tag{position:absolute;top:12px;left:12px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-size:1.05rem;font-weight:700}
+.meta{color:var(--muted);font-size:.86rem}
+.badge{font-size:.7rem;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:2px 9px;text-transform:uppercase;letter-spacing:.04em;align-self:flex-start}
+.badge.fb{background:#d7e9ff;color:#173a63}
+@media(prefers-color-scheme:dark){.badge.fb{background:#173a63;color:#d7e9ff}}
+.buy-box{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.buy-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.buy-links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.buy-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 6px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:.88rem;text-decoration:none;color:var(--ink);text-align:center}
+.buy-link.depop{background:var(--pink-soft)}
+.buy-link.posh{background:#e3d9ff;color:#3b2a6b}
+@media(prefers-color-scheme:dark){.buy-link.posh{background:#3b2a6b;color:#e3d9ff}}
+.buy-link:active{transform:translate(1px,1px)}
+.add-btn{background:var(--pink);color:#fff;border:2px solid var(--line);border-radius:999px;padding:10px;font-weight:700;width:100%}
+.add-btn[disabled]{background:var(--muted);cursor:default}
+.empty{grid-column:1/-1;text-align:center;padding:44px 16px;background:var(--panel);border:2.5px dashed var(--line);border-radius:var(--radius)}
+.empty .hand{font-size:1.8rem}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:2.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;border:2px solid var(--line);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.2rem;margin-bottom:12px}
+.step:nth-child(2) .num{background:var(--violet)}
+.step:nth-child(3) .num{background:var(--peanut);color:#191423}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);margin:0}
+
+/* pickup + handles */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:2.5px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.panel h3{font-size:1.35rem;margin-bottom:10px}
+.panel ul{margin:0;padding-left:20px;color:var(--muted)}
+.panel li{margin:7px 0}
+.panel li b{color:var(--ink)}
+.handle-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px;flex-wrap:wrap}
+.handle-row .where{font-weight:700}
+.handle-row .at{color:var(--muted);font-size:.92rem}
+.copy-btn{background:var(--lime);color:#191423;border:2px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;min-height:44px}
+a.copy-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* behind the counter */
+.behind{background:var(--ink);color:#f6f0ff;border-radius:28px;padding:34px 28px;border:2.5px solid var(--line)}
+@media(prefers-color-scheme:dark){.behind{background:#000}}
+.behind h2{color:var(--lime)}
+.behind .sec-note{color:#c4b8dd}
+.behind-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:760px){.behind-grid{grid-template-columns:1fr}}
+.behind h3{color:#fff;margin-bottom:6px;font-size:1.15rem}
+.behind p{color:#c4b8dd;margin:0}
+.behind p b{color:#fff}
+
+/* faq */
+details{background:var(--panel);border:2.5px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+summary{font-weight:700;padding:14px 0;cursor:pointer;min-height:44px}
+details p{color:var(--muted);margin:0 0 16px}
+
+footer{border-top:2px solid var(--line);padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.foot .hand{color:var(--ink);font-size:1.5rem}
+
+/* bag drawer */
+.overlay{position:fixed;inset:0;background:rgba(20,12,35,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);z-index:50;
+  background:var(--panel);border-left:2.5px solid var(--line);
+  transform:translateX(105%);transition:transform .25s ease;
+  display:flex;flex-direction:column;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:2px solid var(--line)}
+.drawer-head h2{font-size:1.5rem}
+.close-btn{background:var(--pink-soft);border:2px solid var(--line);border-radius:50%;width:44px;height:44px;font-weight:800;font-size:1rem;flex:none}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 20px}
+.bag-item{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.bag-item .thumb{width:52px;height:52px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.bag-item .thumb svg{width:70%;height:80%}
+.bag-item .info{flex:1;min-width:0}
+.bag-item .info b{display:block;font-size:.92rem;line-height:1.25}
+.bag-item .info span{color:var(--muted);font-size:.84rem}
+.bag-links{display:flex;gap:16px}
+.bag-links a{display:inline-flex;align-items:center;min-height:40px;font-size:.86rem}
+.remove-btn{background:none;border:none;color:var(--pink);font-weight:700;padding:8px;min-height:44px}
+.bag-empty{text-align:center;color:var(--muted);padding:30px 0}
+.bag-empty .hand{font-size:1.7rem;color:var(--ink)}
+fieldset{border:2px solid var(--line);border-radius:14px;margin:18px 0;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+.radio-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer;min-height:44px}
+.radio-row input{width:20px;height:20px;margin-top:2px;accent-color:var(--pink);flex:none}
+.radio-row small{display:block;color:var(--muted)}
+.totals{border-top:2px dashed var(--line);padding-top:14px;margin-top:6px}
+.totals .row{display:flex;justify-content:space-between;margin:5px 0;color:var(--muted)}
+.totals .row.grand{color:var(--ink);font-family:"Baloo 2";font-size:1.25rem;font-weight:800}
+.drawer-foot{padding:16px 20px;border-top:2px solid var(--line)}
+.pay-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.pay-link{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 8px;border:2px solid var(--line);border-radius:999px;font-weight:800;text-decoration:none;text-align:center;box-shadow:var(--shadow-sm);white-space:nowrap}
+.pay-link.depop{background:#d81b6a;color:#fff}
+.pay-link.posh{background:#6c4bd8;color:#fff}
+.pay-link:active{transform:translate(2px,2px);box-shadow:none}
+.checkout-btn{width:100%;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:12px;font-weight:700;font-size:.98rem}
+.checkout-btn[disabled]{background:var(--muted);color:#fff;cursor:default}
+.foot-note{font-size:.82rem;color:var(--muted);text-align:center;margin:10px 0 0}
+.order-msg{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);min-height:120px;font:inherit;font-size:16px;margin-top:14px}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--ink);color:var(--lime);
+  border:2px solid var(--line);border-radius:18px;padding:11px 20px;font-weight:700;z-index:60;width:max-content;
+  transition:transform .25s ease,opacity .25s ease;max-width:92vw;text-align:center;
+  opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.floating-bag{display:none}
+
+/* ---------- phones ---------- */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .ticker{padding:7px 0;font-size:.72rem}
+  .ticker span{margin:0 12px}
+  section{padding:26px 0}
+  section[id],main[id]{scroll-margin-top:74px}
+  .sec-head h2{font-size:1.75rem}
+  .sec-note{font-size:.95rem;margin-bottom:16px}
+
+  /* slim sticky nav; the bag moves into thumb reach */
+  .nav-in{gap:8px;padding:8px 12px}
+  .logo{white-space:normal;max-width:118px;font-size:.98rem;line-height:1.05;flex:none}
+  .nav-links{margin-left:auto;gap:2px}
+  .nav-links a,.nav-links a:nth-child(2){
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:10px 6px;font-size:.86rem;white-space:nowrap}
+  .bag-btn{display:none}
+  .floating-bag{
+    display:inline-flex;align-items:center;justify-content:center;
+    position:fixed;right:14px;z-index:35;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--pink);color:#fff;border:2px solid var(--line);
+    border-radius:999px;padding:12px 22px;min-height:52px;
+    font-weight:800;font-size:1rem;box-shadow:var(--shadow-sm)}
+  .floating-bag:active{transform:translate(2px,2px);box-shadow:none}
+
+  /* compact hero so the rack shows up sooner */
+  .hero{gap:20px;padding:24px 0 8px}
+  .kicker{font-size:.78rem;padding:4px 12px}
+  .hero h1{font-size:2.35rem;margin:14px 0 10px;text-wrap:balance}
+  .hero p.lede{font-size:1rem;line-height:1.55;margin-bottom:18px}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-ctas .btn{padding:11px 8px;font-size:.95rem;min-height:48px;text-align:center}
+  .hero-stats{display:grid;grid-template-columns:1.35fr .85fr .7fr;gap:12px;margin-top:22px}
+  .stat b{font-size:1.3rem}
+  .stat span{font-size:.74rem;line-height:1.35;display:block}
+  .hero-art{padding:6px 4px 20px}
+  .peanut-card{
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    max-width:340px;margin:0 auto;padding:14px 20px;border-radius:24px}
+  .peanut-card svg{width:92px;flex:none}
+  .peanut-card .hand{font-size:1.55rem;text-align:left;line-height:1.1}
+  .sticker{font-size:.75rem;padding:4px 11px}
+  .sticker.s1{top:-2px;left:8px}
+  .sticker.s2{bottom:-2px;right:8px}
+
+  /* filters in a tidy grid instead of a ragged wrap */
+  .controls{display:grid;grid-template-columns:1.15fr .85fr;gap:8px;margin-bottom:16px}
+  .chip{min-height:46px;padding:9px 8px;font-size:.92rem}
+  .controls input[type="search"]{width:100%;min-width:0;min-height:48px;padding:11px 16px}
+  .controls select{width:100%;min-width:0;min-height:48px;padding:11px 14px}
+  .result-count{grid-column:1/-1;margin:2px 0 0;text-align:right;font-size:.88rem}
+
+  /* two-up cards with breathing room */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{border-radius:16px}
+  .card-art svg{width:64%}
+  .price-tag{top:8px;right:8px;padding:2px 10px;font-size:.92rem}
+  .one-tag{top:8px;left:8px;padding:1px 8px;font-size:.62rem}
+  .card-body{padding:11px 12px 12px;gap:5px}
+  .card-body h3{font-size:.95rem;line-height:1.2}
+  .meta{font-size:.8rem;line-height:1.4}
+  .badge{font-size:.62rem;padding:2px 7px}
+  .buy-label{font-size:.66rem}
+  .buy-link{font-size:.84rem;padding:8px 4px}
+  .add-btn{min-height:46px;padding:10px 6px;font-size:.92rem}
+  .empty{padding:34px 16px}
+
+  /* stacked sections */
+  .steps,.split{gap:14px}
+  .step,.panel{padding:19px 18px;border-radius:18px}
+  .panel h3{font-size:1.25rem}
+  .handle-row{padding:10px 12px;gap:8px}
+  .copy-btn{padding:8px 14px;flex:none}
+  .behind{padding:24px 19px;border-radius:22px}
+  .behind-grid{gap:18px}
+  details{padding:2px 15px;border-radius:14px}
+  summary{min-height:50px;padding:13px 0}
+  footer{padding:24px 0 calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{flex-direction:column;gap:8px}
+
+  /* bag becomes a full-screen sheet */
+  .drawer{width:100%;border-left:none;padding-bottom:0}
+  .drawer-head{padding:14px 16px}
+  .drawer-body{padding:16px}
+  .drawer-foot{padding:14px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bag-item{padding:10px;gap:10px}
+  .bag-item .thumb{width:48px;height:48px}
+  .remove-btn{padding:8px 4px;flex:none}
+  fieldset{padding:10px 13px;margin:16px 0}
+  .radio-row{min-height:48px;padding:10px 0}
+  .pay-link{min-height:54px;font-size:.92rem}
+  .checkout-btn{min-height:50px}
+  .order-msg{min-height:150px}
+  .toast{
+    max-width:calc(100vw - 28px);
+    bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:360px){
+  .logo{font-size:.9rem;max-width:104px}
+  .nav-links a,.nav-links a:nth-child(2){font-size:.8rem;padding:10px 4px}
+  .hero h1{font-size:2.15rem}
+  .chip{font-size:.86rem}
+  .card-body h3{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">Million Dollar <em>Peanut</em></a>
+    <div class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <button class="bag-btn bag-open" type="button">Bag (<span class="bag-count">0</span>)</button>
+  </div>
+</nav>
+<button class="floating-bag bag-open" type="button" aria-label="Open shopping bag">Bag (<span class="bag-count">0</span>)</button>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div>
+      <span class="kicker">Y2K · vintage · one of one</span>
+      <h1>Clothes with a <span class="pink">past life</span>, priced like a <span class="outline">peanut</span>.</h1>
+      <p class="lede">A little Montreal closet clean-out: Y2K tops, going-out dresses, bags and denim, hand-picked and listed by one person. When a piece sells, it's gone — there's no warehouse, just bags in a basement that need to go.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#shop">Browse the rack</a>
+        <a class="btn btn-ghost" href="#how">How buying works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>63</b><span>pieces listed across Depop &amp; Poshmark</span></div>
+        <div class="stat"><b>$8–$82</b><span>price range, CAD, firm</span></div>
+        <div class="stat"><b>1 of 1</b><span>every single piece</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="sticker s1">prices firm!</span>
+      <div class="peanut-card">
+        <svg viewBox="0 0 200 240" role="img" aria-label="Illustrated peanut mascot wearing sunglasses">
+          <path d="M100 14c34 0 56 26 56 60 0 20-8 34-8 48 0 14 8 28 8 48 0 34-22 56-56 56s-56-22-56-56c0-20 8-34 8-48 0-14-8-28-8-48 0-34 22-60 56-60z" fill="#e8a34c" stroke="#191423" stroke-width="5"/>
+          <circle cx="74" cy="52" r="5" fill="#c97f2b"/><circle cx="126" cy="44" r="5" fill="#c97f2b"/>
+          <circle cx="64" cy="196" r="5" fill="#c97f2b"/><circle cx="138" cy="204" r="5" fill="#c97f2b"/>
+          <circle cx="118" cy="168" r="5" fill="#c97f2b"/><circle cx="78" cy="150" r="5" fill="#c97f2b"/>
+          <path d="M38 96h124" stroke="#191423" stroke-width="5" stroke-linecap="round"/>
+          <rect x="48" y="88" width="42" height="26" rx="12" fill="#191423"/>
+          <rect x="110" y="88" width="42" height="26" rx="12" fill="#191423"/>
+          <path d="M56 94l14 12M118 94l14 12" stroke="#c6f24e" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="62" cy="130" rx="11" ry="7" fill="#ff4f9a" opacity=".75"/>
+          <ellipse cx="138" cy="130" rx="11" ry="7" fill="#ff4f9a" opacity=".75"/>
+          <path d="M86 136q14 12 28 0" fill="none" stroke="#191423" stroke-width="5" stroke-linecap="round"/>
+          <path d="M100 14c2-10 12-14 20-10-2 9-10 13-20 10z" fill="#c6f24e" stroke="#191423" stroke-width="4"/>
+        </svg>
+        <div class="hand">the peanut herself</div>
+      </div>
+      <span class="sticker s2">Montreal / Châteauguay</span>
+    </div>
+  </header>
+
+  <section id="shop">
+    <div class="sec-head"><h2>The rack</h2></div>
+    <p class="sec-note">A sample of what's actually listed right now, at the real asking prices. The drawings are stand-ins — on the live shop, each card carries the real listing photos. Add pieces to your bag to shortlist them, then tap through to Depop or Poshmark to pay.</p>
+
+    <div class="controls" role="group" aria-label="Filter products">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Everything</button>
+      <button class="chip" type="button" data-filter="tops" aria-pressed="false">Tops &amp; dresses</button>
+      <button class="chip" type="button" data-filter="bags" aria-pressed="false">Bags</button>
+      <button class="chip" type="button" data-filter="denim" aria-pressed="false">Denim &amp; jackets</button>
+      <input type="search" id="search" placeholder="Search the rack…" aria-label="Search products">
+      <select id="sort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head"><h2>How buying works</h2></div>
+    <p class="sec-note">No accounts, no checkout maze. It's a closet, not a corporation.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Pick your piece</h3>
+        <p>Everything is one of one. Add pieces to your bag here to shortlist them — first to pay on Depop or Poshmark gets the piece.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Pay on Depop or Poshmark</h3>
+        <p>Every card and your bag link straight out to <a href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">@milliondollarpeanut on Depop</a> and <a href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">@mdpeanut on Poshmark Canada</a>. Checkout happens there, where buyer protection lives. Prices are firm, so there's no haggling round.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Pickup or shipping</h3>
+        <p>Pickup in the Châteauguay J6K area any day, or in Montreal at Snowdon or McGill station when she's in town. Shipping is tracked: $15 for small items, $20 for jackets and denim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div class="panel">
+        <h3>Pickup &amp; shipping, plainly</h3>
+        <ul>
+          <li><b>Châteauguay (J6K area)</b> — preferred, any day. Exact spot arranged in messages, never posted publicly.</li>
+          <li><b>Snowdon or McGill station</b> — when she's already heading into Montreal, so availability is more limited.</li>
+          <li><b>Tracked shipping</b> — $15 small items, $20 jackets &amp; denim, anywhere the platforms ship.</li>
+          <li><b>Prices are firm.</b> The sticker is the sticker, peanut-priced already.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Shop it where you already are</h3>
+        <p style="color:var(--muted);margin:0">The full 63-piece closet lives on the resale apps. This page is the storefront window; those are the tills.</p>
+        <div class="handle-row">
+          <div><span class="where">Depop</span><br><span class="at">@milliondollarpeanut</span></div>
+          <a class="copy-btn" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Open Depop ↗</a>
+        </div>
+        <div class="handle-row">
+          <div><span class="where">Poshmark Canada</span><br><span class="at">@mdpeanut</span></div>
+          <a class="copy-btn" href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">Open Poshmark ↗</a>
+        </div>
+        <div class="handle-row">
+          <div><span class="where">Facebook Marketplace</span><br><span class="at">Montreal / Châteauguay listings</span></div>
+          <span class="badge fb">local pickup</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="behind">
+      <h2>Behind the counter</h2>
+      <p class="sec-note">For the owner: what turning this page into a real, money-taking shop actually involves.</p>
+      <div class="behind-grid">
+        <div>
+          <h3>What this page already does</h3>
+          <p>Browse, filter, build a bag, total it up with pickup or shipping, and send buyers out to Depop or Poshmark to pay. That part is pure front-end — it works exactly as you're clicking it now.</p>
+        </div>
+        <div>
+          <h3>Payment stays on the platforms</h3>
+          <p>Checkout happens on <b>Depop</b> (@milliondollarpeanut) and <b>Poshmark Canada</b> (@mdpeanut) — buyer protection, shipping labels and payouts handled there, and no card details ever touch this page. The trade-off is their fees on each sale; the win is zero checkout to build or maintain.</p>
+        </div>
+        <div>
+          <h3>The one-of-one problem</h3>
+          <p>Every piece exists once but is listed in three places. A real shop needs <b>one inventory list</b> feeding all of them, so a dress sold on Poshmark instantly disappears here and on Depop. Until then, first to pay on either platform gets the piece, and sold pieces come off the rack by hand.</p>
+        </div>
+        <div>
+          <h3>What you'd feed it</h3>
+          <p>The photos you already shoot for listings, dropped into these cards. New batch? Add rows to the product list — title, price, size, category — and the grid, filters and bag handle the rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><h2>Questions</h2></div>
+    <details>
+      <summary>Is it still available?</summary>
+      <p>If it's on the rack, yes. Pieces come down as they sell — the Danier leather jacket already found its person, so it's off the rack for good.</p>
+    </details>
+    <details>
+      <summary>Where do I actually pay?</summary>
+      <p>On Depop or Poshmark — every card and your bag link straight to <a href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">@milliondollarpeanut on Depop</a> and <a href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">@mdpeanut on Poshmark Canada</a>. This page is the rack and the shortlist; the till lives over there.</p>
+    </details>
+    <details>
+      <summary>Can I make an offer?</summary>
+      <p>Prices are firm. Most pieces sit between $8 and $35, which is already thrift-store money for hand-picked vintage.</p>
+    </details>
+    <details>
+      <summary>Where do we meet?</summary>
+      <p>Châteauguay J6K area any day, or Snowdon / McGill station in Montreal on days she's in town. The exact spot gets arranged privately in messages.</p>
+    </details>
+    <details>
+      <summary>What about sizes and measurements?</summary>
+      <p>Sizes are on each listing, and measurements are available on request — just ask in your order message before committing, since vintage sizing runs its own little universe.</p>
+    </details>
+    <details>
+      <summary>Returns?</summary>
+      <p>One-of-one vintage is final sale, like every friperie ever. Ask every question first — that's what the messages are for.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="hand">million dollar peanut</div>
+      <div>Y2K &amp; vintage, Montreal / Châteauguay · Depop @milliondollarpeanut · Poshmark @mdpeanut</div>
+    </div>
+    <div>One of one, priced like a peanut.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your bag</h2>
+    <button class="close-btn" id="closeBag" type="button" aria-label="Close bag">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="bagItems"></div>
+    <fieldset>
+      <legend>How are you getting it?</legend>
+      <label class="radio-row">
+        <input type="radio" name="delivery" value="pickup" checked>
+        <span><b>Pickup — free</b><small>Châteauguay J6K any day, or Snowdon / McGill when she's in Montreal</small></span>
+      </label>
+      <label class="radio-row">
+        <input type="radio" name="delivery" value="shipping">
+        <span><b>Tracked shipping</b><small>$15 small items · $20 if your bag has jackets or denim</small></span>
+      </label>
+    </fieldset>
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><span id="subTotal">$0</span></div>
+      <div class="row"><span id="shipLabel">Pickup</span><span id="shipTotal">Free</span></div>
+      <div class="row grand"><span>Total (CAD)</span><span id="grandTotal">$0</span></div>
+    </div>
+    <textarea class="order-msg" id="orderMsg" readonly hidden aria-label="Your order message"></textarea>
+  </div>
+  <div class="drawer-foot">
+    <div class="pay-links">
+      <a class="pay-link depop" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Pay on Depop ↗</a>
+      <a class="pay-link posh" href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">Pay on Poshmark ↗</a>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" type="button" disabled>Copy order message instead</button>
+    <p class="foot-note">Checkout and payment happen on Depop or Poshmark — find your shortlisted pieces in the closet there. This page never takes card details.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var PRODUCTS = [
+  {id:"la-senza-cami", name:"La Senza Black Lace Camisole — Pink Bow", price:8, cat:"tops", kind:"cami", bg:"#ffd7e8", main:"#191423", accent:"#ff4f9a", meta:"Coquette Y2K top · size on listing", platforms:["depop","posh","fb"], heavy:false},
+  {id:"leopard-tote", name:"Y2K Leopard Print Canvas Tote Bag", price:25, cat:"bags", kind:"tote", bg:"#ffe9c9", main:"#e8a34c", accent:"#191423", meta:"Laptop / school bag", platforms:["depop","posh","fb"], heavy:false},
+  {id:"balloon-jeans", name:"Balloon Jeans", price:40, cat:"denim", kind:"jeans", bg:"#d7e9ff", main:"#4a6fa5", accent:"#2c4a73", meta:"The much-asked-about pair · measurements on request", platforms:["fb"], heavy:true},
+  {id:"sequin-dress", name:"Black Sequin Off-the-Shoulder Mini Dress", price:20, cat:"tops", kind:"dress", bg:"#e3d9ff", main:"#191423", accent:"#c6f24e", meta:"Going-out dress · size on listing", platforms:["depop","posh"], heavy:false},
+  {id:"burgundy-crossbody", name:"Burgundy Suede Crossbody Bag", price:15, cat:"bags", kind:"crossbody", bg:"#f3d9e2", main:"#7a2438", accent:"#e8a34c", meta:"Y2K shoulder purse", platforms:["depop","posh","fb"], heavy:false},
+  {id:"cutout-dress", name:"Black Cutout Going Out Dress", price:15, cat:"tops", kind:"dress", bg:"#ffd7e8", main:"#2b2135", accent:"#ff4f9a", meta:"Size on listing", platforms:["depop","posh"], heavy:false},
+  {id:"leather-jacket", name:"Brown Leather & Fur Zip-Up Jacket", price:82, cat:"denim", kind:"jacket", bg:"#ffe9c9", main:"#8a5426", accent:"#f3e2c7", meta:"Real leather · price pretty firm", platforms:["depop","posh"], heavy:true},
+  {id:"messenger", name:"Boslang Messenger Bag", price:10, cat:"bags", kind:"messenger", bg:"#dff3c9", main:"#5c6b4c", accent:"#191423", meta:"Grey messenger · everyday carry", platforms:["depop","posh","fb"], heavy:false},
+  {id:"papillon", name:"Papillon Blanc Top", price:35, cat:"tops", kind:"cami", bg:"#ffffff", main:"#f6f0ff", accent:"#6c4bd8", meta:"The one that got away", platforms:["depop","posh"], heavy:false, sold:true}
+];
+
+var ART = {
+  cami:function(p){return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M38 14l8 22M82 14l-8 22" stroke="'+p.main+'" stroke-width="5" stroke-linecap="round"/><path d="M38 30q22 16 44 0l6 62q-28 10-56 0z" fill="'+p.main+'" stroke="#191423" stroke-width="4"/><path d="M38 30q22 16 44 0" fill="none" stroke="'+p.accent+'" stroke-width="5"/><circle cx="60" cy="52" r="7" fill="'+p.accent+'" stroke="#191423" stroke-width="3"/><path d="M53 52l-12-7v14zM67 52l12-7v14z" fill="'+p.accent+'" stroke="#191423" stroke-width="3"/></svg>';},
+  tote:function(p){return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M42 38q0-26 18-26t18 26" fill="none" stroke="#191423" stroke-width="5"/><path d="M26 38h68l6 58H20z" fill="'+p.main+'" stroke="#191423" stroke-width="4"/><circle cx="42" cy="58" r="7" fill="'+p.accent+'"/><circle cx="70" cy="50" r="6" fill="'+p.accent+'"/><circle cx="58" cy="76" r="8" fill="'+p.accent+'"/><circle cx="84" cy="72" r="5" fill="'+p.accent+'"/><circle cx="36" cy="84" r="5" fill="'+p.accent+'"/></svg>';},
+  jeans:function(p){return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M36 12h48l8 86H68l-8-58-8 58H28z" fill="'+p.main+'" stroke="#191423" stroke-width="4"/><rect x="36" y="12" width="48" height="12" fill="'+p.accent+'" stroke="#191423" stroke-width="3"/><circle cx="60" cy="18" r="3.5" fill="#c6f24e"/><path d="M40 30q8 8 16 2M80 30q-8 8-16 2" fill="none" stroke="#191423" stroke-width="3"/></svg>';},
+  dress:function(p){return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M42 12q18 12 36 0l-6 30 16 52q-28 10-56 0l16-52z" fill="'+p.main+'" stroke="#191423" stroke-width="4"/><path d="M48 42h24" stroke="'+p.accent+'" stroke-width="5"/><circle cx="50" cy="62" r="3" fill="'+p.accent+'"/><circle cx="68" cy="56" r="3" fill="'+p.accent+'"/><circle cx="60" cy="78" r="3" fill="'+p.accent+'"/><circle cx="76" cy="74" r="3" fill="'+p.accent+'"/><circle cx="44" cy="80" r="3" fill="'+p.accent+'"/></svg>';},
+  crossbody:function(p){return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M30 14l52 44" stroke="#191423" stroke-width="6" stroke-linecap="round"/><rect x="28" y="52" width="66" height="44" rx="12" fill="'+p.main+'" stroke="#191423" stroke-width="4"/><path d="M28 66h66" stroke="#191423" stroke-width="3"/><circle cx="61" cy="74" r="6" fill="'+p.accent+'" stroke="#191423" stroke-width="3"/></svg>';},
+  messenger:function(p){return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M34 44q26-34 52 0" fill="none" stroke="#191423" stroke-width="6"/><rect x="22" y="42" width="76" height="54" rx="10" fill="'+p.main+'" stroke="#191423" stroke-width="4"/><path d="M22 62h76l-10 16H32z" fill="'+p.accent+'" opacity=".35"/><rect x="52" y="66" width="16" height="12" rx="3" fill="#c6f24e" stroke="#191423" stroke-width="3"/></svg>';},
+  jacket:function(p){return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M42 16l-20 14 8 34 10-4v38h40V60l10 4 8-34-20-14q-18 12-36 0z" fill="'+p.main+'" stroke="#191423" stroke-width="4"/><path d="M42 16q18 12 36 0l-4 14q-14 8-28 0z" fill="'+p.accent+'" stroke="#191423" stroke-width="3"/><path d="M60 34v64" stroke="#191423" stroke-width="4"/><circle cx="60" cy="48" r="3" fill="#c6f24e"/><circle cx="60" cy="64" r="3" fill="#c6f24e"/><circle cx="60" cy="80" r="3" fill="#c6f24e"/></svg>';}
+};
+
+var DEPOP_URL = "https://www.depop.com/milliondollarpeanut/";
+var POSHMARK_URL = "https://poshmark.ca/closet/mdpeanut";
+var bag = [];
+var activeFilter = "all";
+
+function money(n){ return "$" + n; }
+function byId(id){ for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; } return null; }
+function inBag(id){ return bag.indexOf(id) !== -1; }
+
+function renderGrid(){
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  var sort = document.getElementById("sort").value;
+  var list = PRODUCTS.filter(function(p){
+    if(activeFilter!=="all" && p.cat!==activeFilter) return false;
+    if(q && (p.name+" "+p.meta).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  if(sort==="low") list = list.slice().sort(function(a,b){return a.price-b.price;});
+  if(sort==="high") list = list.slice().sort(function(a,b){return b.price-a.price;});
+
+  var grid = document.getElementById("grid");
+  document.getElementById("resultCount").textContent = list.length + (list.length===1 ? " piece" : " pieces");
+
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><div class="hand">nothing on this rack, babe</div><p style="color:var(--muted)">Try a different search — new pieces land as the basement bags get photographed.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(p){
+    var fbNote = "";
+    if(p.platforms.indexOf("fb") !== -1){
+      fbNote = '<span class="badge fb">' + (p.platforms.length === 1 ? "Marketplace only" : "Also on Marketplace") + '</span>';
+    }
+    var buyBox = '<div class="buy-box"><span class="buy-label">' + (p.sold ? "More like this on" : "Pay on") + '</span>'
+      + '<div class="buy-links">'
+      + '<a class="buy-link depop" href="' + DEPOP_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Million Dollar Peanut on Depop, @milliondollarpeanut">Depop</a>'
+      + '<a class="buy-link posh" href="' + POSHMARK_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Million Dollar Peanut on Poshmark Canada, @mdpeanut">Poshmark</a>'
+      + '</div></div>';
+    var btn;
+    if(p.sold) btn = '<button class="add-btn" type="button" disabled>Sold — gone for good</button>';
+    else if(inBag(p.id)) btn = '<button class="add-btn" type="button" disabled>In your bag ✓</button>';
+    else btn = '<button class="add-btn" type="button" data-add="'+p.id+'">Add to bag</button>';
+    return '<article class="card">'
+      + '<div class="card-art" style="background:'+p.bg+'">'
+      + '<span class="one-tag">'+(p.sold?"Sold":"1 of 1")+'</span>'
+      + '<span class="price-tag">'+money(p.price)+'</span>'
+      + ART[p.kind](p)
+      + '</div>'
+      + '<div class="card-body"><h3>'+p.name+'</h3>'
+      + '<div class="meta">'+p.meta+'</div>'
+      + fbNote
+      + buyBox
+      + btn
+      + '</div></article>';
+  }).join("");
+
+  var addBtns = grid.querySelectorAll("[data-add]");
+  for(var i=0;i<addBtns.length;i++){
+    addBtns[i].addEventListener("click", function(){
+      var p = byId(this.getAttribute("data-add"));
+      if(p && !inBag(p.id)){ bag.push(p.id); renderGrid(); renderBag(); toast(p.name.split("—")[0].trim() + " is in your bag"); }
+    });
+  }
+}
+
+function deliveryMode(){
+  var radios = document.querySelectorAll('input[name="delivery"]');
+  for(var i=0;i<radios.length;i++){ if(radios[i].checked) return radios[i].value; }
+  return "pickup";
+}
+function totals(){
+  var sub = 0, heavy = false;
+  bag.forEach(function(id){ var p = byId(id); sub += p.price; if(p.heavy) heavy = true; });
+  var ship = 0;
+  if(bag.length && deliveryMode()==="shipping") ship = heavy ? 20 : 15;
+  return {sub:sub, ship:ship, grand:sub+ship, heavy:heavy};
+}
+
+function renderBag(){
+  var counts = document.querySelectorAll(".bag-count");
+  for(var ci=0;ci<counts.length;ci++) counts[ci].textContent = bag.length;
+  var box = document.getElementById("bagItems");
+  if(!bag.length){
+    box.innerHTML = '<div class="bag-empty"><div class="hand">your bag is empty, babe</div><p>One-of-one pieces wait for no one.</p></div>';
+  } else {
+    box.innerHTML = bag.map(function(id){
+      var p = byId(id);
+      return '<div class="bag-item">'
+        + '<div class="thumb" style="background:'+p.bg+'">'+ART[p.kind](p)+'</div>'
+        + '<div class="info"><b>'+p.name+'</b><span>'+money(p.price)+' CAD · 1 of 1</span>'
+        + '<div class="bag-links">'
+        + '<a href="' + DEPOP_URL + '" target="_blank" rel="noopener noreferrer">Depop ↗</a>'
+        + '<a href="' + POSHMARK_URL + '" target="_blank" rel="noopener noreferrer">Poshmark ↗</a>'
+        + '</div></div>'
+        + '<button class="remove-btn" type="button" data-remove="'+p.id+'" aria-label="Remove '+p.name+'">Remove</button>'
+        + '</div>';
+    }).join("");
+    var rm = box.querySelectorAll("[data-remove]");
+    for(var i=0;i<rm.length;i++){
+      rm[i].addEventListener("click", function(){
+        var id = this.getAttribute("data-remove");
+        bag = bag.filter(function(x){ return x!==id; });
+        document.getElementById("orderMsg").hidden = true;
+        renderGrid(); renderBag();
+      });
+    }
+  }
+  var t = totals();
+  document.getElementById("subTotal").textContent = money(t.sub);
+  document.getElementById("shipLabel").textContent = deliveryMode()==="shipping" ? "Tracked shipping" : "Pickup";
+  document.getElementById("shipTotal").textContent = t.ship ? money(t.ship) : "Free";
+  document.getElementById("grandTotal").textContent = money(t.grand);
+  document.getElementById("checkoutBtn").disabled = !bag.length;
+}
+
+function buildOrderMessage(){
+  var t = totals();
+  var lines = ["Hi! I'd like to buy:"];
+  bag.forEach(function(id){ var p = byId(id); lines.push("• " + p.name + " — " + money(p.price)); });
+  if(deliveryMode()==="shipping"){
+    lines.push("Tracked shipping (" + money(t.ship) + ") please.");
+  } else {
+    lines.push("Pickup please — Châteauguay J6K, or Snowdon / McGill if you're in Montreal.");
+  }
+  lines.push("Total: " + money(t.grand) + " CAD. Is it still available?");
+  return lines.join("\n");
+}
+
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+
+function copyText(text, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(doneMsg); }
+    catch(e){ toast("Copy didn't work — long-press to copy it manually"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  } else fallback();
+}
+
+/* ticker */
+(function(){
+  var items = ["One of one, always","Prices firm","Pickup Châteauguay J6K","Snowdon / McGill in Montreal","Tracked shipping $15–$20","Depop @milliondollarpeanut","Poshmark @mdpeanut"];
+  var half = items.map(function(s){ return "<span>✦ "+s+"</span>"; }).join("");
+  document.getElementById("ticker").innerHTML = half + half;
+})();
+
+/* filters */
+var chips = document.querySelectorAll("[data-filter]");
+for(var i=0;i<chips.length;i++){
+  chips[i].addEventListener("click", function(){
+    activeFilter = this.getAttribute("data-filter");
+    for(var j=0;j<chips.length;j++) chips[j].setAttribute("aria-pressed", chips[j]===this ? "true" : "false");
+    renderGrid();
+  });
+}
+document.getElementById("search").addEventListener("input", renderGrid);
+document.getElementById("sort").addEventListener("change", renderGrid);
+
+/* drawer */
+var drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+var lastBagOpener = null;
+function openDrawer(){
+  lastBagOpener = (this && this.classList && this.classList.contains("bag-open")) ? this : null;
+  drawer.classList.add("open"); overlay.classList.add("open");
+  drawer.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("closeBag").focus();
+}
+function closeDrawer(){
+  drawer.classList.remove("open"); overlay.classList.remove("open");
+  drawer.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  if(lastBagOpener) lastBagOpener.focus();
+}
+var bagOpeners = document.querySelectorAll(".bag-open");
+for(var b=0;b<bagOpeners.length;b++) bagOpeners[b].addEventListener("click", openDrawer);
+document.getElementById("closeBag").addEventListener("click", closeDrawer);
+overlay.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrawer(); });
+
+var radios = document.querySelectorAll('input[name="delivery"]');
+for(var r=0;r<radios.length;r++){
+  radios[r].addEventListener("change", function(){
+    document.getElementById("orderMsg").hidden = true;
+    renderBag();
+  });
+}
+
+document.getElementById("checkoutBtn").addEventListener("click", function(){
+  if(!bag.length) return;
+  var msg = buildOrderMessage();
+  var box = document.getElementById("orderMsg");
+  box.value = msg;
+  box.hidden = false;
+  copyText(msg, "Order message copied — paste it to her on Depop, Poshmark or Marketplace");
+});
+
+renderGrid();
+renderBag();
+</script>
+</body>
+</html>
