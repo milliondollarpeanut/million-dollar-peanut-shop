@@ -634,6 +634,16 @@ legend{font-weight:700;padding:0 6px}
   .about-art{width:min(300px,86vw);margin:0 auto}
   .about-copy p{font-size:1rem}
 }
+/* ---------- how buying actually works ---------- */
+#how{padding-bottom:18px}
+.how-more{padding-top:6px}
+.panel p{color:var(--muted);margin:0 0 6px}
+.catband-in{flex-wrap:wrap}
+@media(max-width:760px){
+  .catband-in{justify-content:center;padding:2px 4px}
+  .cat-link{padding:10px 9px;min-height:46px}
+  section[id],main[id]{scroll-margin-top:112px}
+}
 </style>
 </head>
 <body>
@@ -688,6 +698,7 @@ legend{font-weight:700;padding:0 6px}
     </div>
     <div class="cat-item"><a class="cat-link" href="#blog">Blog</a></div>
     <div class="cat-item"><a class="cat-link" href="#styling">Styling Guide</a></div>
+    <div class="cat-item"><a class="cat-link" href="#how">How to buy</a></div>
   </nav>
 </div>
 
@@ -820,41 +831,42 @@ legend{font-weight:700;padding:0 6px}
   </section>
 
   <section id="how">
-    <div class="sec-head"><h2>How buying works</h2></div>
-    <p class="sec-note">No accounts, no checkout maze. It's a closet, not a corporation.</p>
+    <div class="sec-head"><h2>How buying <span class="pink">actually</span> works</h2></div>
+    <p class="sec-note">Yes, it's complicated, but that's what we're working with for now. Bear with me.</p>
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
-        <h3>Pick your piece</h3>
-        <p>Browse Women's or Unisex, filter by category and size, and add pieces to your bag to shortlist them. First to pay gets it.</p>
+        <h3>Pick your pieces</h3>
+        <p>Browse and find what you like. You already know how to do this. Bagging the items doesn't actually reserve them, since this website is still working separately from the purchasing platforms. It just helps you keep track of what you like.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
         <h3>Pay on Depop or Poshmark</h3>
-        <p>Every card and your bag link straight out to <a href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">@milliondollarpeanut on Depop</a> and <a href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">@mdpeanut on Poshmark Canada</a>. Checkout happens there, where buyer protection lives. Prices are firm, so there's no haggling round.</p>
+        <p>Every item in your bag links to my closet on <a href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Depop (@milliondollarpeanut)</a> or <a href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">Poshmark Canada (@mdpeanut)</a>. Checkout happens there.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
-        <h3>Pickup or shipping</h3>
-        <p>Shipping is tracked: <span data-cad="15">CA$15</span> for small items, <span data-cad="20">CA$20</span> for jackets and denim. Where pickup is offered on a listing, the details are arranged privately in messages on Depop or Poshmark.</p>
+        <h3>Shipping</h3>
+        <p>Shipping is tracked: <span data-cad="15">CA$15</span> for small items, <span data-cad="20">CA$20</span> for jackets and denim. For pickup arrangements, message me directly on Depop or Poshmark.</p>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="how-more" aria-label="Shipping and direct shop links">
     <div class="split">
       <div class="panel">
-        <h3>Pickup &amp; shipping, plainly</h3>
+        <h3>Shipping</h3>
         <ul>
-          <li><b>Pickup, where offered:</b> arranged privately in messages on Depop or Poshmark. Exact details are never posted publicly on this site.</li>
-          <li><b>Tracked shipping:</b> <span data-cad="15">CA$15</span> small items, <span data-cad="20">CA$20</span> jackets &amp; denim, anywhere the platforms ship.</li>
+          <li><b>Tracked shipping is</b> <span data-cad="15">CA$15</span> for small items and <span data-cad="20">CA$20</span> for jackets and denim.</li>
+          <li><b>Arranged over at Depop and Poshmark</b> when you check out there.</li>
+          <li><b>Pickup arrangements:</b> message me directly on Depop or Poshmark and we will sort it out in messages. Exact details are never posted publicly on this site.</li>
           <li><b>Prices are firm.</b> The sticker is the sticker, peanut-priced already.</li>
           <li><b>Canada &amp; US shoppers:</b> flip the currency at the top of the page; USD figures are approximate conversions.</li>
         </ul>
       </div>
       <div class="panel">
-        <h3>Shop it where you already are</h3>
-        <p style="color:var(--muted);margin:0">The full closet lives on the resale apps. This page is the storefront window; those are the tills.</p>
+        <h3>If you prefer straight to the point</h3>
+        <p>No browsing, no bag, no fuss. Straight to the closet:</p>
         <div class="handle-row">
           <div><span class="where">Depop</span><br><span class="at">@milliondollarpeanut</span></div>
           <a class="copy-btn" href="https://www.depop.com/milliondollarpeanut/" target="_blank" rel="noopener noreferrer">Open Depop ↗</a>
@@ -862,10 +874,6 @@ legend{font-weight:700;padding:0 6px}
         <div class="handle-row">
           <div><span class="where">Poshmark Canada</span><br><span class="at">@mdpeanut</span></div>
           <a class="copy-btn" href="https://poshmark.ca/closet/mdpeanut" target="_blank" rel="noopener noreferrer">Open Poshmark ↗</a>
-        </div>
-        <div class="handle-row">
-          <div><span class="where">Facebook Marketplace</span><br><span class="at">Local listings</span></div>
-          <span class="badge fb">local pickup</span>
         </div>
       </div>
     </div>
@@ -1533,7 +1541,7 @@ document.addEventListener("click", function(e){
   var id = a.getAttribute("href").slice(1);
   if(id === "shop"){ e.preventDefault(); openCategory("all"); }
   else if(id === "top"){ e.preventDefault(); showHome(); }
-  else if(["blog","styling","faq","community","categories"].indexOf(id) !== -1){
+  else if(["blog","styling","faq","community","categories","how"].indexOf(id) !== -1){
     e.preventDefault(); showHome(id);
   }
 });
