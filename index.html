@@ -1840,6 +1840,35 @@ input[type="range"]{accent-color:#C8102E}
 .car-dots button.on{border:none}
 /* Footer gradient fade needs no top rule */
 footer,.foot{border-top:none}
+
+/* iPad/tablet layout: logo gets its own row, controls never overlap */
+@media(min-width:761px) and (max-width:1100px){
+  .mast-in{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"wordmark wordmark" "search controls";gap:12px 16px;padding:18px 20px 14px}
+  .wordmark{grid-area:wordmark;justify-self:center}
+  .mast-left{grid-area:search;min-width:0}
+  .mast-right{grid-area:controls;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;justify-content:flex-end}
+  .search-form{width:min(240px,100%)}
+  .lang-switch{flex:none}
+  .lang-switch button{padding:8px 10px;font-size:.85rem;min-height:42px}
+  .currency-select{padding:8px 10px;min-height:42px}
+  .bag-btn{padding:9px 14px;min-height:42px}
+  .catband-in{flex-wrap:wrap;justify-content:center;gap:0 2px;padding:2px 10px}
+  .cat-link{padding:10px 12px;font-size:.95rem;white-space:nowrap}
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px}
+  .hero .statement{font-size:clamp(2.6rem,5.4vw,3.8rem)}
+  .cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .shop-layout{grid-template-columns:220px minmax(0,1fr);gap:20px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media(min-width:761px) and (max-width:860px){
+  .search-form{width:min(190px,100%)}
+  .lang-switch button{padding:7px 8px;font-size:.8rem}
+  .currency-select{padding:7px 7px;font-size:.85rem}
+  .bag-btn{padding:8px 11px}
+  .bag-btn .bag-word{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);gap:22px}
+  .shop-layout{grid-template-columns:200px minmax(0,1fr);gap:16px}
+}
 </style>
 </head>
 <body>
