@@ -481,9 +481,12 @@ legend{font-weight:700;padding:0 6px}
 .hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:center;padding:42px 0 26px}
 .hero .statement{
   font-family:"Shrikhand",system-ui,sans-serif;font-weight:400;
-  font-size:clamp(2.7rem,5.6vw,4.6rem);line-height:1.04;letter-spacing:.01em;
-  color:var(--ink);margin:0 0 18px;text-wrap:balance}
-.hero-sub{font-size:1.1rem;color:var(--muted);max-width:32rem;margin:0 0 24px}
+  font-size:clamp(2.7rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:.01em;
+  color:var(--ink);margin:.38em 0 .62em;text-wrap:balance;
+  /* tall letters: stretched vertically, keeping Shrikhand's own slant */
+  transform:scaleY(1.38);transform-origin:left center}
+.hero-sub{font-size:1.08rem;line-height:1.6;color:var(--muted);max-width:36rem;margin:0 0 24px}
+.hero-sub b{color:var(--ink)}
 .fav-wrap{min-width:0;width:100%}
 .fav-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .fav-caption{font-family:"Caveat","Segoe Script",cursive;font-weight:700;font-size:1.75rem;line-height:1;color:var(--peanut-deep);transform:rotate(-2deg)}
@@ -687,7 +690,7 @@ legend{font-weight:700;padding:0 6px}
   <header class="hero">
     <div class="hero-copy">
       <h1 class="statement">Clothes with a past life, priced like a peanut.</h1>
-      <p class="hero-sub">Y2K &amp; vintage pieces ready for their next life. Start with this week's favorites, or browse the rack by category.</p>
+      <p class="hero-sub">Y2K, vintage and modern pieces ready for their next life. <b>How it works:</b> scroll till you find a piece that catches your eye, then head to Depop or Poshmark to complete your purchase (maybe in a future update you'll be able to buy right here in the store). This website is meant for you to discover the closet, and the seller behind it.</p>
       <div class="hero-ctas">
         <button class="btn btn-primary" type="button" data-open-category="women">Shop women's</button>
         <button class="btn btn-ghost" type="button" data-open-category="unisex">Shop unisex</button>
