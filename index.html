@@ -1367,6 +1367,199 @@ footer{background-image:var(--halftone-pink),linear-gradient(180deg,#fffdf8,#faf
   html[lang="ru"] .cat-link{font-size:.9rem;padding:15px 12px}
   html[lang="ru"] .cat-link::after{left:12px;right:12px}
 }
+
+/* ---------- Million Dollar Peanut: refined visual skin ----------
+   Visual-only overrides: existing copy, layout, interactions and structure stay intact. */
+:root{
+  color-scheme:light;
+  --bg:#F7F3EC;
+  --panel:#FFFCF7;
+  --ink:#302923;
+  --muted:#756B62;
+  --pink:#C97D87;
+  --pink-deep:#99545E;
+  --pink-soft:#F2E1E1;
+  --daff:#E9D69A;
+  --daff-soft:#F6EEDB;
+  --line:#51443B;
+  --shadow:5px 5px 0 rgba(81,68,59,.13);
+  --shadow-sm:3px 3px 0 rgba(81,68,59,.12);
+  --shadow-pink:5px 5px 0 rgba(153,84,94,.18);
+  --radius:12px;
+  --halftone-pink:radial-gradient(rgba(153,84,94,.10) 1.2px,transparent 1.3px);
+  --halftone-black:radial-gradient(rgba(81,68,59,.08) 1.2px,transparent 1.3px);
+}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(81,68,59,.045) .8px,transparent .9px);
+  background-size:24px 24px;
+  color:var(--ink);
+}
+::selection{background:var(--daff);color:var(--ink)}
+a{color:var(--pink-deep)}
+:focus-visible{outline-color:var(--pink-deep)}
+h1,h2,h3{
+  font-family:"Oswald","Archivo",system-ui,sans-serif;
+  letter-spacing:.025em;
+}
+.masthead{background:rgba(255,252,247,.97);border-bottom:1px solid var(--line)}
+.mast-in{padding-top:20px;padding-bottom:18px}
+.wordmark .wm-top em{
+  color:var(--pink-deep);
+  text-shadow:2px 2px 0 rgba(233,214,154,.75);
+}
+.wordmark .wm-sub{color:var(--muted)}
+.search-form,.currency-select,.bag-btn,.search-toggle,.search-go{
+  box-shadow:0 2px 0 rgba(81,68,59,.10);
+}
+.search-form,.currency-select{border-color:var(--line)}
+.search-go,.search-toggle{background:var(--daff)}
+.bag-btn,.btn-primary,.car-add,.copy-btn,.add-btn,.filters-toggle,
+.reach-row a.reach-link,.popup .claim-btn,.mega-note button{
+  background:var(--pink-deep);
+}
+.catband{
+  background:rgba(255,252,247,.97);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.cat-link{font-family:"Oswald","Archivo",sans-serif;letter-spacing:.075em}
+.cat-link::after{height:3px;background:var(--daff)}
+.hero{padding-top:54px}
+.hero-copy::before,.fav-wrap::after,.sec-head h2::before,
+.about-box::after,.community::after,.reach h2::before{
+  color:var(--pink-deep);
+  text-shadow:none;
+}
+.hero .statement .pink,.hero h1 .pink{color:var(--pink-deep)}
+.hero .statement .hl{
+  background:linear-gradient(transparent 67%,rgba(233,214,154,.72) 67%,rgba(233,214,154,.72) 94%,transparent 94%);
+}
+.hero-sub,.hero p.lede,.sec-note,.about-copy p,.board-body p,
+.post .excerpt,.post .full,.step p,.panel p,.panel ul,.community p,
+.community ul,.meta,.desc,.currency-note{color:var(--muted)}
+.btn,.cat-tile,.peanut-card,.car-slide,.board,.post,.step,.panel,
+.filter-group,.card,.reach,.community,.about-box,.popup,.details{
+  border-color:var(--line);
+}
+.btn,.car-slide,.cat-tile,.peanut-card,.board,.post,.step,.panel,
+.card,.reach,.community,.about-box,.popup,.details{
+  box-shadow:var(--shadow);
+}
+.btn{border-radius:7px}
+.btn-primary:hover,.bag-btn:hover,.car-add:hover,.add-btn:hover,
+.copy-btn:hover,.reach-row a.reach-link:hover{
+  background:var(--ink);
+}
+.btn-ghost:hover,.search-go:hover,.mega-list button:hover,
+.opt-btn:hover,.handle-row:hover,.reach-row:hover{
+  background:var(--daff-soft);
+  color:var(--ink);
+}
+.kicker,.sticker,.fav-caption,.closet-note,.result-count{
+  box-shadow:0 2px 0 rgba(81,68,59,.12);
+}
+.stat b,.car-price,.price-labels{color:var(--pink-deep)}
+.fav-caption{color:var(--pink-deep);background:var(--daff-soft)}
+.car-slide,.board,.post,.step,.panel,.card,.filter-group,.details{
+  background:var(--panel);
+}
+.car-slide:nth-child(even){box-shadow:5px 5px 0 rgba(153,84,94,.18)}
+.car-art,.card-art,.illustration-slot{background-color:var(--pink-soft);border-color:var(--line)}
+.car-dots span.on{background:var(--pink-deep)}
+.tile-women{
+  background-color:var(--pink-soft);
+  background-image:radial-gradient(rgba(153,84,94,.16) 1.4px,transparent 1.5px);
+}
+.tile-unisex{
+  background-color:var(--daff-soft);
+  background-image:var(--halftone-black);
+}
+.tile-women .tile-label{color:var(--pink-deep);text-shadow:2px 2px 0 var(--panel)}
+.tile-unisex .tile-label{color:var(--ink);text-shadow:2px 2px 0 rgba(233,214,154,.75)}
+.tile-women .tile-sub{background:var(--pink-deep)}
+.tile-unisex .tile-sub{background:var(--daff)}
+.about-box{background:var(--panel)}
+.illustration-slot{
+  background-image:radial-gradient(rgba(153,84,94,.13) 1.3px,transparent 1.4px);
+}
+.about-art figcaption,.about-copy .signoff{color:var(--pink-deep)}
+.board-art.b1{background:var(--pink-soft)}
+.board-art.b2{background-color:var(--daff-soft)}
+.board-art.b3{background:var(--daff-soft)}
+.shop-tag,.post:nth-child(2) .post-tag{background:var(--pink-deep)}
+.inspo-tag,.post .post-tag{background:var(--daff-soft)}
+.community{
+  background-color:var(--daff-soft);
+  background-image:var(--halftone-black);
+}
+.community h3{color:var(--pink-deep);text-shadow:2px 2px 0 rgba(233,214,154,.65)}
+.community p b,.community .handle{background:rgba(233,214,154,.55)}
+.community .btn-primary{background:var(--pink-deep)}
+.post:nth-child(3) .post-tag{background:var(--panel)}
+.step:nth-child(3){box-shadow:3px 3px 0 rgba(153,84,94,.18)}
+.step .num{background:var(--pink-deep)}
+.step:nth-child(2) .num{background:var(--ink);color:var(--daff)}
+.step:nth-child(3) .num{background:var(--daff);color:var(--ink)}
+.handle-row,.reach-row{background:var(--panel);border-color:var(--line)}
+.copy-btn{background:var(--pink-deep)}
+details{background:var(--panel)}
+summary::marker{color:var(--pink-deep)}
+footer{
+  background-color:var(--bg);
+  background-image:var(--halftone-black);
+  border-top:1px solid var(--line);
+}
+.foot .hand{color:var(--pink-deep)}
+.foot nav a:hover{color:var(--pink-deep);text-decoration-color:var(--daff)}
+.back-btn{background:var(--daff-soft)}
+.back-btn:hover{background:var(--pink-deep)}
+.filters-col{scrollbar-color:var(--pink-deep) var(--daff-soft)}
+.filters-col::-webkit-scrollbar-track{background:var(--daff-soft);border-left-color:var(--line)}
+.filters-col::-webkit-scrollbar-thumb{background:var(--pink);border-color:var(--line)}
+.filter-group summary::marker{color:var(--pink-deep)}
+.opt-btn[aria-pressed="true"],.pill .x{background:var(--pink-deep)}
+.price-labels,.clear-all{color:var(--pink-deep)}
+.clear-filters{background:var(--daff-soft);color:var(--pink-deep)}
+.result-count{background:var(--daff-soft)}
+.pill{background:var(--ink)}
+.card{box-shadow:3px 3px 0 rgba(81,68,59,.13)}
+.card:hover{box-shadow:5px 5px 0 rgba(153,84,94,.2)}
+.price-tag{background:var(--daff-soft)}
+.one-tag{color:var(--pink-deep)}
+.badge.style{background:var(--pink-soft);color:var(--pink-deep)}
+.badge.fb{background:var(--daff-soft)}
+.buy-link.depop{color:var(--pink-deep)}
+.add-btn{background:var(--pink-deep)}
+.empty{background-color:var(--panel);background-image:var(--halftone-pink)}
+.empty .hand{color:var(--pink-deep)}
+.popup{
+  background-color:var(--panel);
+  background-image:var(--halftone-pink);
+  box-shadow:7px 7px 0 rgba(153,84,94,.2);
+}
+.popup .pop-offer,.popup .pop-sparkles{color:var(--pink-deep)}
+.popup .pop-offer-sub{color:var(--ink)}
+.popup .code-box,.signup-result .code-box{background:var(--daff-soft)}
+.popup .code-box .code,.signup-result .code{color:var(--pink-deep)}
+.drawer{
+  background:var(--panel);
+  border-left:1px solid var(--line);
+  box-shadow:-5px 0 0 rgba(153,84,94,.16);
+}
+.drawer-head{background:var(--pink-soft);border-bottom:1px solid var(--line)}
+.drawer-head h2::before{color:var(--pink-deep)}
+.bag-item{background:var(--panel);box-shadow:2px 2px 0 rgba(81,68,59,.10)}
+.bag-item .thumb{background:var(--pink-soft)}
+.remove-btn,.totals .row.grand span:last-child{color:var(--pink-deep)}
+.radio-row input{accent-color:var(--pink-deep)}
+.pay-link.depop{background:var(--pink-deep)}
+.pay-link.posh{background:var(--ink);color:var(--daff)}
+.pay-link:hover{background:var(--daff-soft);color:var(--ink)}
+.toast{background:var(--daff-soft);border-color:var(--line);box-shadow:var(--shadow-sm)}
+@media(max-width:760px){
+  .masthead.search-open .search-toggle{background:var(--pink-deep)}
+}
 </style>
 </head>
 <body>
