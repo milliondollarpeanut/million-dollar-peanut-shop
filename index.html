@@ -1942,6 +1942,17 @@ footer,.site-footer{border-top:4px solid #1D4ED8}
 .community .btn-ghost,.follow-ctas .btn-ghost{background:linear-gradient(120deg,#FFF6E9,#FF7AB8 60%,#FFF6E9);color:#141414;border:none;box-shadow:0 12px 28px rgba(255,46,136,.22)}
 .community .btn-ghost:hover,.follow-ctas .btn-ghost:hover{background:#C91863;color:#FFFFFF;border:none;transform:translateY(-2px);box-shadow:0 16px 34px rgba(201,24,99,.32)}
 .community .btn-ghost:focus-visible,.follow-ctas .btn-ghost:focus-visible{outline:3px solid #1D4ED8;outline-offset:3px}
+
+/* Mobile hero reorder Dec 25: carousel right after headline, description under */
+@media(max-width:760px){
+  .hero{display:flex;flex-direction:column}
+  .hero-copy{display:contents}
+  .hero .statement{order:1}
+  .fav-wrap{order:2;width:100%}
+  .hero-sub{order:3}
+  .hero-ctas{order:4;width:100%}
+  .hero-stats{order:5}
+}
 </style>
 </head>
 <body>
